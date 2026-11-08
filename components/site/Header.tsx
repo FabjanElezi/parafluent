@@ -19,12 +19,18 @@ export default function Header({ t, lang, avatar, hidden = [] }: { t: Content; l
           <span>Para<span className="text-brand">Fluent</span></span>
         </a>
 
-        {/* Language switch: always visible, also on phones */}
-        <div role="group" aria-label={t.langLabel} className="order-2 ml-auto flex flex-none gap-0.5 rounded-full border border-input-line p-[3px] md:order-3 md:ml-0">
+        {/* Language switch + admin login: always visible, also on phones */}
+        <div className="order-2 ml-auto flex flex-none items-center gap-2 md:order-3 md:ml-0">
+        <div role="group" aria-label={t.langLabel} className="flex flex-none gap-0.5 rounded-full border border-input-line p-[3px]">
           {/* Plain <a>: a full page load is needed so the proxy can store the language cookie */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/?lang=ua" hrefLang="uk" lang="uk" aria-current={lang === 'ua' ? 'page' : undefined} className={lang === 'ua' ? on : off}>UA</a>
           <a href="/en" hrefLang="en" lang="en" aria-current={lang === 'en' ? 'page' : undefined} className={lang === 'en' ? on : off}>EN</a>
+        </div>
+        <a href="/admin" rel="nofollow" title={lang === 'en' ? 'Admin' : 'Вхід'} aria-label={lang === 'en' ? 'Admin login' : 'Вхід в адмін-панель'}
+          className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-full border border-input-line text-brand no-underline hover:bg-chip">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+        </a>
         </div>
 
         <nav aria-label="Main" className="no-scrollbar order-3 -mx-4 basis-[calc(100%+2rem)] overflow-x-auto px-4 md:order-2 md:mx-0 md:ml-auto md:basis-auto md:px-0">
