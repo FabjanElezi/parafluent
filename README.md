@@ -92,7 +92,14 @@ Viktoriia sees it right away in **/admin → Записи**. If set up, she also
 
 ### Telegram notifications (optional)
 
-1. In Telegram, talk to **@BotFather** → `/newbot` → copy the token into `TELEGRAM_BOT_TOKEN`.
-2. Send any message to your new bot, then open `https://api.telegram.org/bot<TOKEN>/getUpdates`
-   and copy `message.chat.id` into `TELEGRAM_CHAT_ID`.
-3. Redeploy. The next booking arrives as a Telegram message.
+1. Viktoriia: in Telegram open **@BotFather** → `/newbot` → pick a name and a username ending in `bot`. BotFather sends a token.
+2. Put the token on Vercel as `TELEGRAM_BOT_TOKEN` (Secret) and redeploy.
+3. Viktoriia opens her new bot and presses **Start**.
+4. In **/admin → Telegram** she presses **Підключити Telegram**. The site finds her chat by itself and sends a test message.
+   (`TELEGRAM_CHAT_ID` is only needed if you want to force a specific chat.)
+
+### Emails
+
+- New booking → notice to Viktoriia (`BOOKING_EMAIL_TO`).
+- New booking → confirmation to the student, in their language, with an `.ics` calendar file; replies go to Viktoriia.
+  The wording and an optional permanent Google Meet link are in **/admin → Тексти → «Лист учню після запису»**.

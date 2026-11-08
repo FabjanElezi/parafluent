@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Content, Lang } from '@/lib/content';
 import { TEST, levelFor, scoreTest } from '@/lib/level-test';
 import { dayKey, dayLabel, slotLabel, timeLabel } from '@/lib/format';
@@ -19,19 +19,8 @@ const btnPrimary = 'min-h-[52px] cursor-pointer rounded-full border-0 bg-brand p
 const btnGhost = 'min-h-[52px] cursor-pointer rounded-full border-2 border-input-line bg-white px-6 text-base font-bold text-brand hover:border-brand';
 const inputCls = 'min-h-12 rounded-[14px] border border-input-line bg-white px-3.5 text-base outline-none focus:border-brand aria-[invalid=true]:border-red-600';
 
-// Phone = narrower than 768px. On the server (and first paint) we assume desktop.
-const PHONE_MQ = '(max-width: 767px)';
-function usePhone() {
-  return useSyncExternalStore(
-    (cb) => { const m = window.matchMedia(PHONE_MQ); m.addEventListener('change', cb); return () => m.removeEventListener('change', cb); },
-    () => window.matchMedia(PHONE_MQ).matches,
-    () => false,
-  );
-}
-
 export default function Booking({ t, lang }: { t: Content; lang: Lang }) {
-  const phone = usePhone();
-  const [open, setOpen] = useState(false); // phone: full-screen sheet
+  const [open, setOpen] = useState(false); // the questionnaire pop-up
   const [step, setStep] = useState(1);
   const [sub, setSub] = useState(0);
   const [name, setName] = useState('');
@@ -52,7 +41,7 @@ export default function Booking({ t, lang }: { t: Content; lang: Lang }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const firstRender = useRef(true);
-  const sheet = phone; // layout switch
+  const sheet = true; // pop-up layout everywhere: full screen on phones, centered window on laptops
 
   useEffect(() => { startedAt.current = Date.now(); }, []);
 
@@ -374,40 +363,30 @@ export default function Booking({ t, lang }: { t: Content; lang: Lang }) {
           <p className="m-0 text-[17px] leading-[1.6] text-muted">{t.bSub}</p>
         </div>
 
-        {/* Phone: one big button opens the full-screen questionnaire */}
-        {sheet && (
+        {/* One big button opens the questionnaire pop-up */}
+        <div>
           <button type="button" onClick={(e) => { opener.current = e.currentTarget; setOpen(true); }}
-            className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 bg-brand px-6 text-base font-bold text-white hover:bg-brand-dark">
+            className="inline-flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border-0 bg-brand px-8 text-base font-bold text-white shadow-card hover:bg-brand-dark sm:w-auto sm:text-[17px]">
             <SendIcon />{step === 4 ? t.doneTitleNoName : t.ctaTrial}
           </button>
-        )}
+        </div>
 
         <div className="flex flex-wrap items-center gap-3 rounded-[18px] bg-chip px-5 py-4">
           <p className="m-0 flex-[1_1_260px] text-base font-semibold text-navy">{t.quickText}</p>
           {telegramBtn}
         </div>
 
-        {!sheet && (
-          <>
-            {stepper}
-            <form noValidate onSubmit={onSubmit}>
-              <div ref={panel} tabIndex={-1} className="flex flex-col gap-[22px] rounded-[28px] border border-card-line bg-page p-5 outline-none sm:p-8">
-                {body}
-                {actions}
-              </div>
-            </form>
-          </>
-        )}
       </div>
 
-      {/* Phone: full-screen sheet */}
+      {/* Questionnaire pop-up: full screen on phones, centered window on laptops */}
       <dialog ref={dialog} aria-labelledby="trial-sheet-title" onClose={() => setOpen(false)}
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-page p-0 text-ink backdrop:bg-black/40">
-        {sheet && open && (
-          <form noValidate onSubmit={onSubmit} className="flex h-full flex-col">
-            <div className="flex flex-none flex-col gap-3 border-b border-line bg-white px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))]">
+        onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-page p-0 text-ink backdrop:bg-[rgba(10,18,40,0.6)] md:m-auto md:h-fit md:max-h-[min(780px,90dvh)] md:w-[min(640px,92vw)] md:rounded-[28px] md:shadow-avatar">
+        {open && (
+          <form noValidate onSubmit={onSubmit} className="flex h-full flex-col md:h-auto md:max-h-[min(780px,90dvh)]">
+            <div className="flex flex-none flex-col gap-3 border-b border-line bg-white px-4 pb-3 pt-[max(12px,env(safe-area-inset-top))] md:px-7 md:pt-5">
               <div className="flex items-center justify-between gap-3">
-                <p id="trial-sheet-title" className="m-0 font-display text-lg font-bold leading-tight">{t.bTitle}</p>
+                <p id="trial-sheet-title" className="m-0 font-display text-lg font-bold leading-tight md:text-xl">{t.bTitle}</p>
                 <button type="button" onClick={close} aria-label={t.closeLabel}
                   className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-full border-0 bg-chip text-chip-ink">
                   <CloseIcon size={22} />
@@ -415,11 +394,11 @@ export default function Booking({ t, lang }: { t: Content; lang: Lang }) {
               </div>
               {stepper}
             </div>
-            <div ref={panel} tabIndex={-1} className="flex flex-1 flex-col gap-[22px] overflow-y-auto overscroll-contain px-4 py-5 outline-none">
+            <div ref={panel} tabIndex={-1} className="flex min-h-0 flex-1 flex-col gap-[22px] overflow-y-auto overscroll-contain px-4 py-5 outline-none md:px-7 md:py-6">
               {body}
             </div>
             {actions && (
-              <div className="flex-none border-t border-line bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">{actions}</div>
+              <div className="flex-none border-t border-line bg-white px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] md:px-7 md:py-4">{actions}</div>
             )}
           </form>
         )}

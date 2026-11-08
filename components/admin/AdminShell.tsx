@@ -3,10 +3,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useA, LangToggle } from './AdminLang';
 
-const NAV = ['home', 'bookings', 'slots', 'reviews', 'materials', 'texts', 'photos', 'prices', 'sections'] as const;
+const NAV = ['home', 'bookings', 'slots', 'reviews', 'materials', 'texts', 'photos', 'prices', 'sections', 'telegram'] as const;
 const HREF: Record<(typeof NAV)[number], string> = {
   home: '/admin', bookings: '/admin/bookings', slots: '/admin/slots', reviews: '/admin/reviews',
-  materials: '/admin/materials', texts: '/admin/texts', photos: '/admin/photos', prices: '/admin/prices', sections: '/admin/sections',
+  materials: '/admin/materials', texts: '/admin/texts', photos: '/admin/photos', prices: '/admin/prices', sections: '/admin/sections', telegram: '/admin/telegram',
 };
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {

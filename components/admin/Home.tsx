@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useA } from './AdminLang';
 import { PageTitle } from './ui';
 
-const CARDS = ['bookings', 'slots', 'reviews', 'materials', 'texts', 'photos', 'prices', 'sections'] as const;
+const CARDS = ['bookings', 'slots', 'reviews', 'materials', 'texts', 'photos', 'prices', 'sections', 'telegram'] as const;
 
 export default function Home({ newBookings, freeSlots, dbOk }: { newBookings: number; freeSlots: number; dbOk: boolean }) {
   const { s } = useA();
