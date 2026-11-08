@@ -6,6 +6,7 @@ import { getContent } from '@/lib/data';
 import { isLang, type Lang } from '@/lib/content';
 import { TEST, levelFor, scoreTest } from '@/lib/level-test';
 import { escapeHtml, notifyTelegram } from '@/lib/telegram';
+import { notifyEmail } from '@/lib/email';
 import { slotLabel } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -89,20 +90,32 @@ export async function POST(req: Request) {
     return bad('Could not save the booking', 500);
   }
 
-  // 5. Telegram message to Viktoriia, after the response is sent. Optional, never breaks the booking.
+  // 5. Tell Viktoriia (Telegram and/or email), after the response is sent.
+  //    Both are optional and can never break the booking.
   after(async () => {
-    const line = (label: string, value: string) => `<b>${escapeHtml(label)}:</b> ${escapeHtml(value || '—')}`;
-    const msg = [
-      `🆕 <b>Новий запис на пробний урок</b> (#${bookingId})`,
-      line('Час', slotLabel(startsAt, 'ua') + ' (Київ)'),
-      line('Ім’я', name),
-      line('Email', email),
-      line('Telegram / телефон', contact),
-      ...Q_KEYS.map((k) => line(ua[QUESTION_KEY[k]], answers[k]?.ua ?? '')),
-      line('Тест', testSkipped ? 'пропущено' : testLevel ? `${testLevel} (${testScore}/${TEST.length})` : 'не пройдено'),
-      line('Мова сайту', lang === 'en' ? 'EN' : 'UA'),
-    ].join('\n');
-    await notifyTelegram(msg);
+    const rows: [string, string][] = [
+      ['Час', slotLabel(startsAt, 'ua') + ' (Київ)'],
+      ['Ім’я', name],
+      ['Email', email],
+      ['Telegram / телефон', contact],
+      ...Q_KEYS.map((k): [string, string] => [ua[QUESTION_KEY[k]], answers[k]?.ua ?? '']),
+      ['Тест', testSkipped ? 'пропущено' : testLevel ? `${testLevel} (${testScore}/${TEST.length})` : 'не пройдено'],
+      ['Мова сайту', lang === 'en' ? 'EN' : 'UA'],
+    ];
+    const tg = [`🆕 <b>Новий запис на пробний урок</b> (#${bookingId})`, ...rows.map(([l, v]) => `<b>${escapeHtml(l)}:</b> ${escapeHtml(v || '—')}`)].join('\n');
+    const site = process.env.NEXT_PUBLIC_SITE_URL || '';
+    const html =
+      `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1B2A3A">` +
+      `<h2 style="color:#1F3A5F;margin:0 0 12px">Новий запис на пробний урок</h2>` +
+      `<table cellpadding="6" style="border-collapse:collapse">` +
+      rows.map(([l, v]) => `<tr><td style="color:#55667C;vertical-align:top"><b>${escapeHtml(l)}</b></td><td>${escapeHtml(v || '—')}</td></tr>`).join('') +
+      `</table>` +
+      (site ? `<p style="margin-top:16px"><a href="${escapeHtml(site)}/admin/bookings" style="color:#2F5E9E">Відкрити всі записи в адмін-панелі</a></p>` : '') +
+      `<p style="color:#55667C;font-size:13px">Можна просто відповісти на цей лист: відповідь піде учню (${escapeHtml(email)}).</p></div>`;
+    await Promise.all([
+      notifyTelegram(tg),
+      notifyEmail({ subject: `Новий запис: ${name}, ${slotLabel(startsAt, 'ua')}`, html, replyTo: email }),
+    ]);
   });
 
   return Response.json({ ok: true, id: bookingId, slotStartsAt: startsAt });

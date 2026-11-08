@@ -13,6 +13,9 @@ export function Contact({ t }: { t: Content }) {
           <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className={`${btn} bg-white text-navy hover:bg-chip hover:text-navy`}>Telegram @para_fluent</a>
           <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>Instagram @parafluent_</a>
           <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer" className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>TikTok @parafluent_</a>
+          {t.contactEmail.trim() && (
+            <a href={`mailto:${t.contactEmail.trim()}`} className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>Email {t.contactEmail.trim()}</a>
+          )}
         </div>
       </div>
     </section>

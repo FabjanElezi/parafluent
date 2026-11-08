@@ -50,6 +50,7 @@ Without `DATABASE_URL` the public site still runs with the texts from the design
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | The admin login |
 | `AUTH_SECRET` | Long random string (32+ chars) that signs the admin cookie |
 | `NEXT_PUBLIC_SITE_URL` | `https://parafluent.vercel.app`, later `https://parafluent.me` (no trailing slash) |
+| `RESEND_API_KEY` / `BOOKING_EMAIL_TO` / `BOOKING_EMAIL_FROM` | Optional. New bookings are emailed to Viktoriia (see below) |
 | `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional. New bookings are sent to Telegram. If empty, nothing is sent and bookings still work |
 
 Never commit `.env.local`.
@@ -65,6 +66,21 @@ Never commit `.env.local`.
 - Booking (`/api/booking`): server-side validation, honeypot field, "filled too fast" check, rate limit per hashed IP,
   and an atomic `UPDATE … WHERE status = 'available'` so one slot can never be booked twice. The level test is scored on the server.
 - Telegram notification runs after the response (`after()`), with a timeout, and can never break a booking.
+
+### Where bookings go
+
+Every booking is saved in the Neon database (`bookings` table) the moment the student presses "Confirm".
+Viktoriia sees it right away in **/admin → Записи**. If set up, she also gets it instantly by email and/or Telegram.
+
+### Email notifications (optional, free)
+
+1. Create a free account at **resend.com**, ideally with the email that should receive the bookings.
+2. Resend → API Keys → create a key → put it in `RESEND_API_KEY` on Vercel.
+3. Set `BOOKING_EMAIL_TO` to that same email. Redeploy.
+4. Until a domain is verified in Resend, emails come from `onboarding@resend.dev` and can only go to the
+   Resend account's own email. After `parafluent.me` is connected, verify it in Resend (it shows DNS records to add)
+   and set `BOOKING_EMAIL_FROM=ParaFluent <booking@parafluent.me>` to send to any address.
+5. Replying to a booking email goes straight to the student.
 
 ### Telegram notifications (optional)
 

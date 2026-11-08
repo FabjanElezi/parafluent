@@ -111,6 +111,7 @@ export const KEY_LABELS: Record<string, [string, string]> = {
   doneHi: ['«Дякую» (перед ім’ям)', '“Thank you” (before the name)'], doneTitleNoName: ['Заголовок без імені', 'Title without a name'],
   doneText1: ['Текст перед датою', 'Text before the date'], doneText2: ['Текст після дати', 'Text after the date'], restart: ['Кнопка «Почати спочатку»', '“Start again” button'],
   errName: ['Немає імені', 'No name'], errEmail: ['Неправильний email', 'Wrong email'], errSlot: ['Не обрано час', 'No time chosen'], errSlotTaken: ['Час щойно зайняли', 'Time just taken'], errGeneric: ['Інша помилка', 'Other error'],
+  contactEmail: ['Email на сайті (порожньо = не показувати)', 'Email shown on the site (empty = hidden)'],
   contactTitle: ['Заголовок', 'Title'], contactSub: ['Підзаголовок', 'Subtitle'], fabText: ['Плаваюча кнопка', 'Floating button'], fabLabel: ['Плаваюча кнопка (для незрячих)', 'Floating button (for blind users)'],
   footerName: ['Ім’я у футері', 'Name in the footer'], footerTag: ['Гасло у футері', 'Footer slogan'],
   metaTitle: ['Назва в Google і на вкладці', 'Title in Google and the browser tab'], metaDescription: ['Опис у Google', 'Description in Google'],
