@@ -5,7 +5,7 @@ import { PageTitle } from './ui';
 
 const CARDS = ['bookings', 'slots', 'reviews', 'materials', 'texts', 'photos', 'prices', 'sections', 'telegram'] as const;
 
-export default function Home({ newBookings, freeSlots, dbOk }: { newBookings: number; freeSlots: number; dbOk: boolean }) {
+export default function Home({ newBookings, freeSlots, newReviews, dbOk }: { newBookings: number; freeSlots: number; newReviews: number; dbOk: boolean }) {
   const { s } = useA();
   return (
     <>
@@ -18,6 +18,11 @@ export default function Home({ newBookings, freeSlots, dbOk }: { newBookings: nu
         <Link href="/admin/slots" className="rounded-[18px] bg-chip px-5 py-4 text-chip-ink no-underline hover:text-chip-ink">
           <span className="block font-display text-3xl font-bold">{freeSlots}</span>{s.freeSlots}
         </Link>
+        {newReviews > 0 && (
+          <Link href="/admin/reviews" className="rounded-[18px] bg-amber-100 px-5 py-4 text-amber-900 no-underline hover:text-amber-900">
+            <span className="block font-display text-3xl font-bold">{newReviews}</span>{s.newReviews}
+          </Link>
+        )}
       </div>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
         {CARDS.map((k) => (

@@ -86,3 +86,8 @@ CREATE TABLE IF NOT EXISTS site_settings (
   value      JSONB NOT NULL,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Reviews written by visitors on the site (they wait for Viktoriia's approval)
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'admin';
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS ip_hash TEXT;
+CREATE INDEX IF NOT EXISTS reviews_ip_idx ON reviews (ip_hash, created_at);

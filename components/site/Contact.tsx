@@ -1,8 +1,9 @@
 import type { Content } from '@/lib/content';
 import { LINKS } from '@/lib/site';
 import { SendIcon } from './icons';
+import ReviewButton from './ReviewButton';
 
-export function Contact({ t }: { t: Content }) {
+export function Contact({ t, lang }: { t: Content; lang: 'ua' | 'en' }) {
   const btn = 'inline-flex min-h-[52px] items-center rounded-full px-7 text-base font-bold no-underline';
   return (
     <section id="contact" aria-labelledby="contact-title" className="bg-navy text-white">
@@ -16,6 +17,10 @@ export function Contact({ t }: { t: Content }) {
           {t.contactEmail.trim() && (
             <a href={`mailto:${t.contactEmail.trim()}`} className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>Email {t.contactEmail.trim()}</a>
           )}
+        </div>
+        <div className="mt-6 flex flex-col items-center gap-3 border-t border-white/15 pt-6">
+          <p className="m-0 text-base text-contact-sub">{t.reviewAsk}</p>
+          <ReviewButton t={t} lang={lang} tone="dark" />
         </div>
       </div>
     </section>

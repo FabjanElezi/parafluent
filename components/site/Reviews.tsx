@@ -1,12 +1,16 @@
 import Image from 'next/image';
-import type { Content } from '@/lib/content';
+import type { Content, Lang } from '@/lib/content';
+import ReviewButton from './ReviewButton';
 import type { Review } from '@/lib/types';
 
-export default function Reviews({ t, reviews }: { t: Content; reviews: Review[] }) {
+export default function Reviews({ t, lang, reviews }: { t: Content; lang: Lang; reviews: Review[] }) {
   if (reviews.length === 0) return null; // hidden until she approves the first review
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="mx-auto flex max-w-[1120px] flex-col gap-8 px-4 pb-16 sm:px-6 md:pb-20">
-      <h2 id="reviews-title" className="m-0 font-display text-[30px] font-bold sm:text-4xl">{t.reviewsTitle}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 id="reviews-title" className="m-0 font-display text-[30px] font-bold sm:text-4xl">{t.reviewsTitle}</h2>
+        <ReviewButton t={t} lang={lang} />
+      </div>
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-5">
         {reviews.map((r) => (
           <li key={r.id}>

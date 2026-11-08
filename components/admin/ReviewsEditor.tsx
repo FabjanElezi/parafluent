@@ -17,7 +17,8 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [busy, setBusy] = useState(false);
 
-  const sorted = [...items].sort((a, b) => a.sort_order - b.sort_order || b.created_at.localeCompare(a.created_at));
+  const pending = (r: Review) => (r.source === 'site' && !r.approved ? 0 : 1);
+  const sorted = [...items].sort((a, b) => pending(a) - pending(b) || a.sort_order - b.sort_order || b.created_at.localeCompare(a.created_at));
 
   const startNew = () => { setDraft({ ...EMPTY, sort_order: items.length }); setEditing('new'); };
   const startEdit = (r: Review) => { setDraft(toDraft(r)); setEditing(r.id); };
@@ -118,6 +119,7 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
                   <p className="m-0 text-lg font-bold">{r.name}</p>
                   <span className={`rounded-full px-3 py-1 text-sm font-bold ${r.approved ? 'bg-green-100 text-green-900' : 'bg-gray-200 text-gray-700'}`}>{r.approved ? s.approved : s.hidden}</span>
                   <span className="rounded-full bg-chip px-3 py-1 text-sm font-bold text-chip-ink">{r.lang === 'both' ? 'UA + EN' : r.lang.toUpperCase()}</span>
+                  {r.source === 'site' && !r.approved && <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">✉ {s.fromSite}</span>}
                 </div>
                 <p className="m-0 mb-4 whitespace-pre-line text-muted">{r.text}</p>
                 <div className="flex flex-wrap gap-2">

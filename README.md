@@ -16,7 +16,8 @@ Built with Next.js 16, TypeScript, Tailwind 4, Neon Postgres and Vercel Blob (al
      Press **Проведено ✓** after the lesson, or **Скасувати запис** if it won't happen (that time becomes free again).
    - **Вільний час (Free times):** add the days and hours when people can book a trial lesson (Kyiv time).
      You can repeat the same time every week. A booked time disappears from the site automatically.
-   - **Відгуки (Reviews):** add a student's review. Only reviews with **«Показувати на сайті»** are shown.
+   - **Відгуки (Reviews):** students can also write one themselves with the **«Залишити відгук»** button on the site.
+     New ones show up here marked **«Новий з сайту · чекає»** (and you get an email). Only reviews with **«Показувати на сайті»** are shown.
      While there are none, the Reviews section is hidden on the site.
    - **Тексти (Texts):** change any text on the site. Ukrainian on the left, English on the right. Press **Зберегти**.
    - **Фото (Photos):** change your photo, the background photo, and the lesson gallery pictures.

@@ -100,9 +100,9 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         {show('materials') && <Materials t={t} lang={lang} items={materials} />}
         {show('translation') && <Translation t={t} />}
         {show('steps') && <Steps t={t} />}
-        {show('reviews') && <Reviews t={t} reviews={reviews} />}
+        {show('reviews') && <Reviews t={t} lang={lang} reviews={reviews} />}
         {show('booking') && <Booking t={t} lang={lang} />}
-        {show('contact') && <Contact t={t} />}
+        {show('contact') && <Contact t={t} lang={lang} />}
       </main>
       <Footer t={t} lang={lang} />
       <TelegramFab t={t} />
