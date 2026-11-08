@@ -104,7 +104,7 @@ export default async function HomePage({ lang }: { lang: Lang }) {
         {show('booking') && <Booking t={t} lang={lang} />}
         {show('contact') && <Contact t={t} />}
       </main>
-      <Footer t={t} />
+      <Footer t={t} lang={lang} />
       <TelegramFab t={t} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(t, lang, images.avatar)).replace(/</g, '\\u003c') }} />
     </>
