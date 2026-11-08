@@ -6,7 +6,8 @@ import { getContent } from '@/lib/data';
 import { isLang, type Lang } from '@/lib/content';
 import { TEST, levelFor, scoreTest } from '@/lib/level-test';
 import { escapeHtml, notifyTelegram } from '@/lib/telegram';
-import { notifyEmail } from '@/lib/email';
+import { notifyEmail, ownerEmails, sendEmail, textToEmailHtml } from '@/lib/email';
+import { lessonIcs } from '@/lib/ics';
 import { slotLabel } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -112,9 +113,27 @@ export async function POST(req: Request) {
       `</table>` +
       (site ? `<p style="margin-top:16px"><a href="${escapeHtml(site)}/admin/bookings" style="color:#2F5E9E">Відкрити всі записи в адмін-панелі</a></p>` : '') +
       `<p style="color:#55667C;font-size:13px">Можна просто відповісти на цей лист: відповідь піде учню (${escapeHtml(email)}).</p></div>`;
+    // Confirmation to the student, in the language they booked in. Replies go to Viktoriia.
+    const t = lang === 'en' ? en : ua;
+    const meetLink = (ua.meetLink || en.meetLink || '').trim();
+    const when = slotLabel(startsAt, lang);
+    const fill = (s: string) => s.replace(/\{name\}/g, name).replace(/\{time\}/g, when)
+      .replace(/\{meet\}/g, meetLink ? t.confirmMeet.replace(/\{link\}/g, meetLink) : t.confirmNoMeet);
+    const body = fill(t.confirmBody);
+    const subject = fill(t.confirmSubject);
+    const ics = lessonIcs({
+      id: bookingId, start: startsAt, minutes: 20,
+      title: lang === 'en' ? 'ParaFluent: free trial lesson' : 'ParaFluent: пробний урок',
+      description: body, location: meetLink || 'Google Meet', organizerEmail: ownerEmails()[0],
+    });
+
     await Promise.all([
       notifyTelegram(tg),
       notifyEmail({ subject: `Новий запис: ${name}, ${slotLabel(startsAt, 'ua')}`, html, replyTo: email }),
+      sendEmail({
+        to: [email], subject, text: body, html: textToEmailHtml(body, subject), replyTo: ownerEmails()[0],
+        attachments: [{ filename: 'parafluent-lesson.ics', content: Buffer.from(ics).toString('base64'), contentType: 'text/calendar' }],
+      }),
     ]);
   });
 
