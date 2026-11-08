@@ -1,0 +1,103 @@
+// Default site texts. The UA/EN design texts come word for word from
+// design/design-final.dc.html (extracted into design-texts.json).
+// EXTRA holds the few new UI strings the real site needs that the design
+// did not have (errors, empty states, SEO). Everything here is editable in /admin.
+import design from './design-texts.json' with { type: 'json' };
+
+export type Lang = 'ua' | 'en';
+export const LANGS: Lang[] = ['ua', 'en'];
+
+type DesignTexts = typeof design.ua;
+
+const EXTRA = {
+  ua: {
+    reviewsTitle: 'Відгуки',
+    noSlots: 'Зараз немає вільних годин. Напиши мені в Telegram, і ми підберемо зручний час.',
+    errName: 'Будь ласка, вкажи своє ім’я.',
+    errEmail: 'Будь ласка, вкажи правильний email.',
+    errSlot: 'Будь ласка, обери час.',
+    errSlotTaken: 'Цей час щойно зайняли. Обери, будь ласка, інший.',
+    errGeneric: 'Щось пішло не так. Спробуй ще раз або напиши мені в Telegram.',
+    sending: 'Надсилаю…',
+    closeLabel: 'Закрити',
+    openImage: 'Відкрити фото на весь екран',
+    skipLink: 'Перейти до змісту',
+    langLabel: 'Мова',
+    priceOnRequest: 'Ціна — у Telegram',
+    metaTitle: 'ParaFluent – англійська онлайн з Вікторією',
+    metaDescription: 'Англійська онлайн для підлітків і дорослих, підготовка до НМТ, рівні A1–B2. Безкоштовний пробний урок 15–20 хв. Письмовий переклад EN↔UA, ES↔UA, EN↔ES.',
+  },
+  en: {
+    reviewsTitle: 'Reviews',
+    noSlots: 'There are no free times right now. Message me on Telegram and we’ll find a time that suits you.',
+    errName: 'Please enter your name.',
+    errEmail: 'Please enter a valid email.',
+    errSlot: 'Please choose a time.',
+    errSlotTaken: 'This time was just taken. Please choose another one.',
+    errGeneric: 'Something went wrong. Please try again or message me on Telegram.',
+    sending: 'Sending…',
+    closeLabel: 'Close',
+    openImage: 'Open the image full size',
+    skipLink: 'Skip to content',
+    langLabel: 'Language',
+    priceOnRequest: 'Price on request via Telegram',
+    metaTitle: 'ParaFluent – English with Viktoriia',
+    metaDescription: 'Online English lessons for teenagers and adults, NMT preparation, levels A1–B2. Free 15–20 min trial lesson. Written translation EN↔UA, ES↔UA, EN↔ES.',
+  },
+};
+
+// Design keys that only made sense in the static preview (example days,
+// "this is a preview" notes) or that now live in their own tables (shots → gallery).
+const PREVIEW_ONLY = ['timeNote', 'previewNote', 'days', 'shots'] as const;
+type PreviewOnly = (typeof PREVIEW_ONLY)[number];
+
+export type Content = Omit<DesignTexts, PreviewOnly> & typeof EXTRA.ua;
+export type ContentKey = keyof Content;
+
+function build(lang: Lang): Content {
+  const base: Record<string, unknown> = { ...design[lang] };
+  for (const k of PREVIEW_ONLY) delete base[k];
+  return { ...(base as Omit<DesignTexts, PreviewOnly>), ...EXTRA[lang] };
+}
+
+export const DEFAULTS: Record<Lang, Content> = { ua: build('ua'), en: build('en') };
+
+/** Gallery seed: the three lesson boards with their design captions. */
+export const DEFAULT_GALLERY = design.ua.shots.map((s, i) => ({
+  url: '/' + s.src,
+  caption_ua: s.cap,
+  caption_en: design.en.shots[i]?.cap ?? '',
+}));
+
+export const DEFAULT_IMAGES = { avatar: '/avatar.jpg', hero: '/hero-nyc-sunset.jpg' } as const;
+export type ImageKey = keyof typeof DEFAULT_IMAGES;
+
+/** Arrays whose length the booking logic relies on: editable text, fixed count. */
+export const FIXED_LENGTH: ContentKey[] = ['stepNames', 'oWho', 'oGoal', 'oLevel', 'oHard', 'oFmt', 'formats'];
+
+/** How the admin "Texts" page groups the keys. Labels are [UA, EN]. */
+export const SECTIONS: { id: string; label: [string, string]; keys: ContentKey[] }[] = [
+  { id: 'hero', label: ['Головний екран', 'Hero'], keys: ['kicker', 'heroTitle', 'heroSub', 'ctaTrial', 'ctaTiktok', 'proof', 'photo'] },
+  { id: 'menu', label: ['Меню', 'Menu'], keys: ['navAbout', 'navLessons', 'navTranslation', 'navContact'] },
+  { id: 'about', label: ['Про мене', 'About me'], keys: ['aboutTitle', 'aboutParas', 'tags'] },
+  { id: 'who', label: ['З ким я працюю', 'Who I work with'], keys: ['whoTitle', 'groups', 'levels'] },
+  { id: 'formats', label: ['Формати занять', 'Lesson formats'], keys: ['formatsTitle', 'formats'] },
+  { id: 'approach', label: ['Мій підхід', 'My approach'], keys: ['approachTitle', 'approachIntro', 'approachListTitle', 'approach', 'approachNeeds', 'goal'] },
+  { id: 'gallery', label: ['Як виглядають уроки', 'Lesson gallery'], keys: ['insideTitle', 'insideSub', 'swipeHint'] },
+  { id: 'translation', label: ['Переклад', 'Translation'], keys: ['trTitle', 'trSub', 'trPrice', 'pairs'] },
+  { id: 'steps', label: ['Як почати', 'How to start'], keys: ['stepsTitle', 'steps'] },
+  { id: 'reviews', label: ['Відгуки', 'Reviews'], keys: ['reviewsTitle'] },
+  { id: 'booking', label: ['Запис: анкета', 'Booking: form'], keys: ['bTitle', 'bSub', 'quickText', 'quickBtn', 'stepNames', 'fName', 'fEmail', 'fTg', 'qWho', 'oWho', 'qGoal', 'oGoal', 'qLevel', 'oLevel', 'qHard', 'oHard', 'qFmt', 'oFmt', 'unknownHint', 'next'] },
+  { id: 'booking2', label: ['Запис: тест, час, готово', 'Booking: test, time, done'], keys: ['skip', 'testIntro', 'qWord', 'resultLabel', 'resultNote', 'skippedLevel', 'chooseTime', 'timeTitle', 'noSlots', 'back', 'confirm', 'sending', 'doneHi', 'doneTitleNoName', 'doneText1', 'doneText2', 'restart'] },
+  { id: 'errors', label: ['Повідомлення про помилки', 'Error messages'], keys: ['errName', 'errEmail', 'errSlot', 'errSlotTaken', 'errGeneric'] },
+  { id: 'contact', label: ['Контакт і кнопка Telegram', 'Contact & Telegram button'], keys: ['contactTitle', 'contactSub', 'fabText', 'fabLabel'] },
+  { id: 'footer', label: ['Футер', 'Footer'], keys: ['footerName', 'footerTag'] },
+  { id: 'seo', label: ['Google (SEO)', 'Google (SEO)'], keys: ['metaTitle', 'metaDescription'] },
+  { id: 'a11y', label: ['Підписи для екранних читачів', 'Screen-reader labels'], keys: ['carouselLabel', 'prevLabel', 'nextLabel', 'bStepsLabel', 'closeLabel', 'openImage', 'skipLink', 'langLabel'] },
+];
+
+export const EDITABLE_KEYS = new Set<string>(SECTIONS.flatMap((s) => s.keys).concat(['priceOnRequest']));
+
+export function isLang(v: unknown): v is Lang {
+  return v === 'ua' || v === 'en';
+}

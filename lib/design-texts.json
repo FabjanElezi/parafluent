@@ -1,0 +1,414 @@
+{
+  "ua": {
+    "navAbout": "Про мене",
+    "navLessons": "Заняття",
+    "navApproach": "Підхід",
+    "navTranslation": "Переклад",
+    "navContact": "Контакт",
+    "kicker": "Англійська онлайн з Вікторією",
+    "heroTitle": "Твій безпечний простір для англійської",
+    "heroSub": "Говоримо без страху з першого заняття.",
+    "ctaTrial": "Безкоштовний пробний урок (15–20 хв)",
+    "quickText": "Не хочеш заповнювати анкету? Просто напиши мені — запишу тебе сама і відповім на питання.",
+    "quickBtn": "Записатися через Telegram",
+    "fabText": "Питання? Telegram",
+    "fabLabel": "Написати Вікторії в Telegram",
+    "bTitle": "Безкоштовний пробний урок · 15–20 хв",
+    "bSub": "Коротка анкета, за бажанням міні-тест рівня, і обираєш зручний час. Я заздалегідь бачу твої відповіді.",
+    "bStepsLabel": "Кроки запису",
+    "stepNames": [
+      "1. Анкета",
+      "2. Тест (можна пропустити)",
+      "3. Час",
+      "4. Готово"
+    ],
+    "fName": "Ім’я",
+    "fEmail": "Email",
+    "fTg": "Telegram або телефон",
+    "qWho": "Хто ти?",
+    "oWho": [
+      "Підліток",
+      "Дорослий"
+    ],
+    "qGoal": "Твоя мета",
+    "oGoal": [
+      "НМТ",
+      "Розмовна англійська",
+      "Для роботи",
+      "Для подорожей",
+      "Інше"
+    ],
+    "qLevel": "Як ти оцінюєш свою англійську?",
+    "oLevel": [
+      "Майже не знаю, починаю з нуля",
+      "Знаю прості слова і фрази",
+      "Можу говорити на прості теми, але повільно",
+      "Розумію багато і говорю, але з помилками",
+      "Говорю досить вільно на більшість тем",
+      "Не знаю"
+    ],
+    "qHard": "Що найважче?",
+    "oHard": [
+      "Говорити",
+      "Граматика",
+      "Слова",
+      "Слухати"
+    ],
+    "qFmt": "Формат",
+    "oFmt": [
+      "Індивідуально",
+      "У парі"
+    ],
+    "unknownHint": "Нічого страшного! На наступному кроці є короткий тест: 10 питань, близько 3 хвилин.",
+    "next": "Далі",
+    "skip": "Пропустити тест",
+    "testIntro": "Обери правильний варіант. Без стресу: це лише щоб я краще підготувалася до уроку.",
+    "qWord": "Питання",
+    "resultLabel": "Твій орієнтовний рівень",
+    "resultNote": "Це лише орієнтир. Точніше визначимо разом на пробному уроці.",
+    "skippedLevel": "Тест пропущено",
+    "chooseTime": "Далі: обрати час",
+    "timeTitle": "Обери зручний час (усі години за Києвом)",
+    "timeNote": "Приклад. На справжньому сайті тут будуть реальні вільні години з календаря Вікторії.",
+    "days": [
+      "Понеділок",
+      "Середа",
+      "Пʼятниця"
+    ],
+    "back": "Назад",
+    "confirm": "Підтвердити запис",
+    "doneHi": "Дякую",
+    "doneTitleNoName": "Готово!",
+    "doneText1": "Пробний урок заброньовано: ",
+    "doneText2": ". Підтвердження і посилання на Google Meet прийдуть на твій email. До зустрічі!",
+    "previewNote": "Це прев’ю: зараз нічого не надсилається.",
+    "restart": "Почати спочатку",
+    "ctaTiktok": "Дивитися TikTok",
+    "proof": "29K+ вподобань у TikTok · 3+ роки викладання",
+    "photo": "Вікторія, викладачка англійської",
+    "aboutTitle": "Привіт! Я Вікторія 👋",
+    "aboutParas": [
+      "Я викладачка англійської мови та дипломована філологиня-перекладачка. Маю понад 3 роки досвіду викладання та допомагаю учням не просто вивчати англійську, а використовувати її в реальному житті.",
+      "Двічі брала участь у міжнародній програмі Work & Travel USA, завдяки якій мала можливість практикувати англійську в міжнародному середовищі та отримати цінний досвід живого спілкування."
+    ],
+    "tags": [
+      "Дипломована філологиня-перекладачка",
+      "3+ роки викладання",
+      "Work & Travel USA",
+      "Рівні A1 – B2"
+    ],
+    "whoTitle": "З ким я працюю?",
+    "groups": [
+      {
+        "title": "Підлітки",
+        "subtitle": "Англійська та підготовка до НМТ",
+        "bullets": [
+          "Допомагаю покращити шкільні знання та заповнити прогалини.",
+          "Готую до НМТ з англійської: граматика, лексика, читання та виконання тестових завдань.",
+          "Пояснюю складні теми простими словами.",
+          "Допомагаю систематизувати знання та впевненіше почуватися під час тестування."
+        ]
+      },
+      {
+        "title": "Дорослі",
+        "subtitle": "General English",
+        "bullets": [
+          "Англійська з нуля або відновлення вже наявних знань.",
+          "Розмовна англійська для повсякденного життя.",
+          "Англійська для подорожей, роботи та спілкування.",
+          "Розширення словникового запасу та подолання мовного бар’єра.",
+          "Покращення граматики, вимови та впевненості в спілкуванні."
+        ]
+      }
+    ],
+    "levels": "Працюю з рівнями від Beginner (A1) до Upper-Intermediate (B2).",
+    "formatsTitle": "Формати занять",
+    "formats": [
+      {
+        "title": "Індивідуальні заняття",
+        "text": "Навчання відповідно до твого рівня, цілей, темпу та інтересів. Уся увага — твоєму прогресу.",
+        "price": "Ціна — у Telegram"
+      },
+      {
+        "title": "Парні заняття",
+        "text": "Навчання разом із другом, партнером або людиною зі схожим рівнем англійської. Більше взаємодії, діалогів та практики спілкування.",
+        "price": "Ціна — у Telegram"
+      }
+    ],
+    "approachTitle": "Мій підхід до навчання",
+    "approachIntro": "Я поєдную комунікативний та лексичний підходи, адже вважаю, що мова найкраще засвоюється тоді, коли ти використовуєш її на практиці.",
+    "approachListTitle": "На моїх заняттях:",
+    "approach": [
+      "Багато говоримо англійською та вчимося висловлювати власні думки.",
+      "Вивчаємо слова та фрази в контексті, а не окремими списками.",
+      "Розбираємо граматику зрозуміло та без зайвої складності.",
+      "Використовуємо відео, аудіо, інтерактивні матеріали та реальні життєві ситуації.",
+      "Працюємо над усіма мовними навичками: Speaking, Listening, Reading та Writing."
+    ],
+    "prevLabel": "Попередній",
+    "nextLabel": "Наступний",
+    "slideWord": "Слайд",
+    "carouselLabel": "Про заняття",
+    "approachNeeds": "Я завжди враховую індивідуальні потреби учня та адаптую програму під його цілі.",
+    "goal": "Моя головна мета — щоб англійська стала для тебе не шкільним предметом, а інструментом для життя.",
+    "insideTitle": "Як виглядають мої уроки",
+    "insideSub": "Кожен урок має свою інтерактивну дошку: теорія, практика, відео, домашнє завдання і нові слова в одному місці.",
+    "shots": [
+      {
+        "src": "lesson_board_1.jpg",
+        "cap": "Урок, домашнє завдання і нові слова на одній дошці"
+      },
+      {
+        "src": "lesson_board_2.jpg",
+        "cap": "Теми з реального життя: відео, ігри та говоріння"
+      },
+      {
+        "src": "lesson_board_3.jpg",
+        "cap": "Граматика на цікавих темах: б’юті, TikTok, знаменитості"
+      }
+    ],
+    "swipeHint": "Гортай вбік, щоб побачити більше →",
+    "trTitle": "Переклад",
+    "trSub": "Письмовий переклад текстів, листів і документів. Вища філологічна освіта за спеціальністю «переклад».",
+    "trPrice": "Вартість — за запитом у Telegram",
+    "pairs": [
+      {
+        "label": "Англійська ↔ Українська"
+      },
+      {
+        "label": "Іспанська ↔ Українська"
+      },
+      {
+        "label": "Англійська ↔ Іспанська"
+      }
+    ],
+    "stepsTitle": "Як почати",
+    "steps": [
+      {
+        "n": "1",
+        "title": "Коротка анкета",
+        "text": "Розкажи про свою мету і рівень. Міні-тест можна пропустити."
+      },
+      {
+        "n": "2",
+        "title": "Безкоштовний пробний урок",
+        "text": "15–20 хвилин онлайн: знайомимося і визначаємо, з чого почати."
+      },
+      {
+        "n": "3",
+        "title": "Регулярні уроки",
+        "text": "Займаємося за твоїм планом і бачимо прогрес."
+      }
+    ],
+    "contactTitle": "Почнемо?",
+    "contactSub": "Напиши мені в Telegram. Відповім і підберемо час для пробного уроку.",
+    "footerName": "Вікторія",
+    "footerTag": "Твій безпечний простір для англійської"
+  },
+  "en": {
+    "navAbout": "About me",
+    "navLessons": "Lessons",
+    "navApproach": "Approach",
+    "navTranslation": "Translation",
+    "navContact": "Contact",
+    "kicker": "English online with Viktoriia",
+    "heroTitle": "Your safe space for English",
+    "heroSub": "Speak without fear from the very first lesson.",
+    "ctaTrial": "Free trial lesson (15–20 min)",
+    "quickText": "Don’t want to fill in the form? Just message me: I’ll book you myself and answer your questions.",
+    "quickBtn": "Book via Telegram",
+    "fabText": "Questions? Telegram",
+    "fabLabel": "Message Viktoriia on Telegram",
+    "bTitle": "Free trial lesson · 15–20 min",
+    "bSub": "A short questionnaire, an optional mini level test, then you pick a time. I see your answers before we meet.",
+    "bStepsLabel": "Booking steps",
+    "stepNames": [
+      "1. Questionnaire",
+      "2. Test (optional)",
+      "3. Time",
+      "4. Done"
+    ],
+    "fName": "Name",
+    "fEmail": "Email",
+    "fTg": "Telegram or phone",
+    "qWho": "Who are you?",
+    "oWho": [
+      "Teenager",
+      "Adult"
+    ],
+    "qGoal": "Your goal",
+    "oGoal": [
+      "NMT exam",
+      "Speaking",
+      "For work",
+      "For travel",
+      "Other"
+    ],
+    "qLevel": "How would you describe your English?",
+    "oLevel": [
+      "I barely know any, starting from zero",
+      "I know simple words and phrases",
+      "I can talk about simple topics, but slowly",
+      "I understand a lot and speak, but with mistakes",
+      "I speak fairly freely on most topics",
+      "I don’t know"
+    ],
+    "qHard": "What is hardest?",
+    "oHard": [
+      "Speaking",
+      "Grammar",
+      "Vocabulary",
+      "Listening"
+    ],
+    "qFmt": "Format",
+    "oFmt": [
+      "One-to-one",
+      "In a pair"
+    ],
+    "unknownHint": "No problem! The next step has a short test: 10 questions, about 3 minutes.",
+    "next": "Next",
+    "skip": "Skip the test",
+    "testIntro": "Choose the right option. No stress: it only helps me prepare your lesson.",
+    "qWord": "Question",
+    "resultLabel": "Your estimated level",
+    "resultNote": "Just a guide. We’ll find your exact level together in the trial lesson.",
+    "skippedLevel": "Test skipped",
+    "chooseTime": "Next: choose a time",
+    "timeTitle": "Choose a time (Kyiv time)",
+    "timeNote": "Example. On the real site this shows Viktoriia’s real free hours from her calendar.",
+    "days": [
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "back": "Back",
+    "confirm": "Confirm booking",
+    "doneHi": "Thank you",
+    "doneTitleNoName": "Done!",
+    "doneText1": "Your trial lesson is booked: ",
+    "doneText2": ". A confirmation and Google Meet link will arrive by email. See you soon!",
+    "previewNote": "This is a preview: nothing is sent yet.",
+    "restart": "Start again",
+    "ctaTiktok": "Watch on TikTok",
+    "proof": "29K+ likes on TikTok · 3+ years of teaching",
+    "photo": "Viktoriia, English teacher",
+    "aboutTitle": "Hi! I’m Viktoriia 👋",
+    "aboutParas": [
+      "I’m an English teacher and a qualified philologist and translator. I have over 3 years of teaching experience, and I help my students not just learn English but use it in real life.",
+      "I took part in the international Work & Travel USA programme twice, which gave me the chance to practise English in an international environment and gain valuable experience of real, live communication."
+    ],
+    "tags": [
+      "Qualified philologist & translator",
+      "3+ years teaching",
+      "Work & Travel USA",
+      "Levels A1 – B2"
+    ],
+    "whoTitle": "Who do I work with?",
+    "groups": [
+      {
+        "title": "Teenagers",
+        "subtitle": "English and NMT (Ukrainian national exam) preparation",
+        "bullets": [
+          "I help improve school knowledge and fill in the gaps.",
+          "I prepare students for the NMT in English: grammar, vocabulary, reading and test tasks.",
+          "I explain difficult topics in simple words.",
+          "I help organise knowledge and feel more confident during the test."
+        ]
+      },
+      {
+        "title": "Adults",
+        "subtitle": "General English",
+        "bullets": [
+          "English from scratch or refreshing what you already know.",
+          "Spoken English for everyday life.",
+          "English for travel, work and communication.",
+          "Expanding your vocabulary and overcoming the language barrier.",
+          "Improving grammar, pronunciation and confidence in speaking."
+        ]
+      }
+    ],
+    "levels": "I work with levels from Beginner (A1) to Upper-Intermediate (B2).",
+    "formatsTitle": "Lesson formats",
+    "formats": [
+      {
+        "title": "One-to-one lessons",
+        "text": "Learning that matches your level, goals, pace and interests. All the attention goes to your progress.",
+        "price": "Price on request via Telegram"
+      },
+      {
+        "title": "Pair lessons",
+        "text": "Learning together with a friend, partner or someone at a similar level of English. More interaction, dialogues and speaking practice.",
+        "price": "Price on request via Telegram"
+      }
+    ],
+    "approachTitle": "My teaching approach",
+    "approachIntro": "I combine the communicative and lexical approaches, because I believe a language is learned best when you use it in practice.",
+    "approachListTitle": "In my lessons:",
+    "approach": [
+      "We speak a lot of English and learn to express our own thoughts.",
+      "We learn words and phrases in context, not as separate lists.",
+      "We go through grammar clearly and without unnecessary complexity.",
+      "We use video, audio, interactive materials and real-life situations.",
+      "We work on all language skills: Speaking, Listening, Reading and Writing."
+    ],
+    "prevLabel": "Previous",
+    "nextLabel": "Next",
+    "slideWord": "Slide",
+    "carouselLabel": "About the lessons",
+    "approachNeeds": "I always take each student’s individual needs into account and adapt the programme to their goals.",
+    "goal": "My main goal is for English to become not a school subject for you, but a tool for life.",
+    "insideTitle": "What my lessons look like",
+    "insideSub": "Every lesson has its own interactive board: theory, practice, videos, homework and new words, all in one place.",
+    "shots": [
+      {
+        "src": "lesson_board_1.jpg",
+        "cap": "Lesson, homework and new words on one board"
+      },
+      {
+        "src": "lesson_board_2.jpg",
+        "cap": "Real-life topics: videos, games and speaking"
+      },
+      {
+        "src": "lesson_board_3.jpg",
+        "cap": "Grammar through fun topics: beauty, TikTok, celebrities"
+      }
+    ],
+    "swipeHint": "Swipe sideways to see more →",
+    "trTitle": "Translation",
+    "trSub": "Written translation of texts, letters and documents, by a graduate in philology and translation.",
+    "trPrice": "Price on request via Telegram",
+    "pairs": [
+      {
+        "label": "English ↔ Ukrainian"
+      },
+      {
+        "label": "Spanish ↔ Ukrainian"
+      },
+      {
+        "label": "English ↔ Spanish"
+      }
+    ],
+    "stepsTitle": "How to start",
+    "steps": [
+      {
+        "n": "1",
+        "title": "Short questionnaire",
+        "text": "Tell me your goal and level. The mini test is optional."
+      },
+      {
+        "n": "2",
+        "title": "Free trial lesson",
+        "text": "15–20 minutes online: we get to know each other and decide where to start."
+      },
+      {
+        "n": "3",
+        "title": "Regular lessons",
+        "text": "We follow your plan and you see the progress."
+      }
+    ],
+    "contactTitle": "Ready to start?",
+    "contactSub": "Message me on Telegram. I’ll reply and we’ll find a time for your trial lesson.",
+    "footerName": "Viktoriia",
+    "footerTag": "Your safe space for English"
+  }
+}

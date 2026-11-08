@@ -1,0 +1,47 @@
+import type { Content } from '@/lib/content';
+import { LINKS } from '@/lib/site';
+import { SendIcon } from './icons';
+
+export function Contact({ t }: { t: Content }) {
+  const btn = 'inline-flex min-h-[52px] items-center rounded-full px-7 text-base font-bold no-underline';
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="bg-navy text-white">
+      <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-[18px] px-4 py-16 text-center sm:px-6 md:py-20">
+        <h2 id="contact-title" className="m-0 font-display text-[32px] font-bold sm:text-[38px]">{t.contactTitle}</h2>
+        <p className="m-0 max-w-[560px] text-lg leading-[1.6] text-contact-sub">{t.contactSub}</p>
+        <div className="mt-2.5 flex flex-wrap justify-center gap-3">
+          <a href={LINKS.telegram} target="_blank" rel="noopener noreferrer" className={`${btn} bg-white text-navy hover:bg-chip hover:text-navy`}>Telegram @para_fluent</a>
+          <a href={LINKS.instagram} target="_blank" rel="noopener noreferrer" className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>Instagram @parafluent_</a>
+          <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer" className={`${btn} border-2 border-white text-white hover:bg-white/10 hover:text-white`}>TikTok @parafluent_</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Footer({ t }: { t: Content }) {
+  return (
+    <footer className="bg-navy-deep text-sm text-footer-ink">
+      {/* extra bottom padding on phones so the floating Telegram button never covers the footer */}
+      <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-3 px-4 pb-24 pt-[22px] sm:px-6 sm:pb-[22px] sm:pr-60">
+        <span>© {new Date().getFullYear()} ParaFluent · {t.footerName}</span>
+        <span>{t.footerTag}</span>
+      </div>
+    </footer>
+  );
+}
+
+export function TelegramFab({ t }: { t: Content }) {
+  return (
+    <a
+      href={LINKS.telegram}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t.fabLabel}
+      className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-brand px-[22px] text-[15px] font-bold text-white no-underline shadow-fab hover:bg-brand-dark hover:text-white sm:bottom-5 sm:right-5"
+    >
+      <SendIcon />
+      <span aria-hidden="true">{t.fabText}</span>
+    </a>
+  );
+}

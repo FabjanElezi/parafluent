@@ -1,0 +1,74 @@
+# ParaFluent
+
+Website for **ParaFluent**, Viktoriia's online English lessons and translation.
+Ukrainian at `/`, English at `/en`, admin panel at `/admin`.
+
+Built with Next.js 16, TypeScript, Tailwind 4, Neon Postgres and Vercel Blob (all free tiers).
+
+---
+
+## For Viktoriia: how to use the admin panel
+
+1. Open **https://parafluent.vercel.app/admin** (later: **https://parafluent.me/admin**).
+2. Type your **email** and **password** (Fabjo gives them to you) and press **Увійти**.
+3. You see big buttons. Pick what you want to do:
+   - **Записи (Bookings):** everyone who booked a free trial lesson, newest first, with all their answers and test level.
+     Press **Проведено ✓** after the lesson, or **Скасувати запис** if it won't happen (that time becomes free again).
+   - **Вільний час (Free times):** add the days and hours when people can book a trial lesson (Kyiv time).
+     You can repeat the same time every week. A booked time disappears from the site automatically.
+   - **Відгуки (Reviews):** add a student's review. Only reviews with **«Показувати на сайті»** are shown.
+     While there are none, the Reviews section is hidden on the site.
+   - **Тексти (Texts):** change any text on the site. Ukrainian on the left, English on the right. Press **Зберегти**.
+   - **Фото (Photos):** change your photo, the background photo, and the lesson gallery pictures.
+   - **Ціни (Prices):** write a price for each lesson format. Leave it empty to show "price on request via Telegram".
+4. Changes appear on the site straight away (refresh the page). No need to call anyone.
+5. The **UA | EN** button at the top switches the admin panel language.
+6. Press **Вийти** when you are done on a shared computer.
+
+---
+
+## For developers
+
+### Run it locally
+
+```bash
+npm install
+cp .env.example .env.local      # then fill in the values
+npm run db:migrate              # creates the tables (safe to run again)
+npm run db:seed                 # adds the design texts + gallery (never overwrites edits)
+npm run dev                     # http://localhost:3000
+```
+
+Without `DATABASE_URL` the public site still runs with the texts from the design (no bookings, no admin saves).
+
+### Environment variables
+
+| Name | What it is |
+|---|---|
+| `DATABASE_URL` | Neon Postgres connection string (pooled) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token, for photo uploads in the admin |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | The admin login |
+| `AUTH_SECRET` | Long random string (32+ chars) that signs the admin cookie |
+| `NEXT_PUBLIC_SITE_URL` | `https://parafluent.vercel.app`, later `https://parafluent.me` (no trailing slash) |
+| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | Optional. New bookings are sent to Telegram. If empty, nothing is sent and bookings still work |
+
+Never commit `.env.local`.
+
+### How it fits together
+
+- `lib/design-texts.json`: every UA/EN text, extracted word for word from `design/design-final.dc.html`
+  (`node scripts/extract-design-texts.mjs`). `lib/content.ts` adds the few new UI strings (errors, SEO) and the admin sections.
+- Texts, photos, gallery, reviews, slots and bookings live in Neon (`schema.sql`). Admin saves call `revalidatePath`,
+  so the static pages rebuild without a redeploy.
+- `proxy.ts`: remembers the UA/EN choice in the `pf_lang` cookie and sends signed-out visitors from `/admin` to the login page.
+  Every admin page and every `/api/admin/*` route also checks the signed `pf_admin` cookie on the server.
+- Booking (`/api/booking`): server-side validation, honeypot field, "filled too fast" check, rate limit per hashed IP,
+  and an atomic `UPDATE … WHERE status = 'available'` so one slot can never be booked twice. The level test is scored on the server.
+- Telegram notification runs after the response (`after()`), with a timeout, and can never break a booking.
+
+### Telegram notifications (optional)
+
+1. In Telegram, talk to **@BotFather** → `/newbot` → copy the token into `TELEGRAM_BOT_TOKEN`.
+2. Send any message to your new bot, then open `https://api.telegram.org/bot<TOKEN>/getUpdates`
+   and copy `message.chat.id` into `TELEGRAM_CHAT_ID`.
+3. Redeploy. The next booking arrives as a Telegram message.

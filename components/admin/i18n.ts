@@ -1,0 +1,126 @@
+// Admin panel wording. UA first (Viktoriia's language), EN as a toggle.
+export type ALang = 'ua' | 'en';
+
+export const A = {
+  ua: {
+    panel: 'Панель ParaFluent', login: 'Увійти', email: 'Email', password: 'Пароль', show: 'Показати', hide: 'Сховати',
+    wrongLogin: 'Неправильний email або пароль.', tooMany: 'Забагато спроб. Спробуй через 15 хвилин.', loginNotSet: 'Вхід ще не налаштований на сервері.',
+    logout: 'Вийти', viewSite: 'Відкрити сайт',
+    nav: { home: 'Головна', bookings: 'Записи', slots: 'Вільний час', reviews: 'Відгуки', texts: 'Тексти', photos: 'Фото', prices: 'Ціни' },
+    homeHello: 'Привіт, Вікторіє! 👋', homeSub: 'Що хочеш зробити?',
+    homeCards: {
+      bookings: 'Подивитися нові записи на пробний урок', slots: 'Додати або прибрати вільний час', reviews: 'Додати відгук учня',
+      texts: 'Змінити тексти на сайті', photos: 'Замінити фото', prices: 'Вказати ціни на заняття',
+    },
+    newBookings: 'нових записів', freeSlots: 'вільних годин попереду',
+    save: 'Зберегти', saving: 'Зберігаю…', saved: 'Збережено ✓', saveFail: 'Не вдалося зберегти. Спробуй ще раз.', nothingChanged: 'Нічого не змінено',
+    del: 'Видалити', cancel: 'Скасувати', yesDelete: 'Так, видалити', confirmDelete: 'Точно видалити? Це не можна повернути.',
+    deleted: 'Видалено', add: 'Додати', addItem: '+ Додати пункт', removeItem: 'Прибрати', up: 'Вгору', down: 'Вниз', edit: 'Редагувати', close: 'Закрити',
+    unsaved: 'Є незбережені зміни',
+    // texts
+    textsTitle: 'Тексти сайту', textsSub: 'Зліва українська, справа англійська. Після «Зберегти» зміни одразу з’являться на сайті.',
+    resetDefault: 'Повернути текст з дизайну', ua: 'Українська', en: 'English',
+    // photos
+    photosTitle: 'Фото', avatar: 'Твоє фото (логотип і кругле фото)', hero: 'Фон головного екрану', gallery: 'Галерея уроків',
+    replace: 'Замінити фото', original: 'Повернути оригінал', uploading: 'Завантажую…', uploadFail: 'Не вдалося завантажити фото.',
+    addPhoto: '+ Додати фото в галерею', captionUa: 'Підпис (українською)', captionEn: 'Підпис (англійською)', photoHint: 'JPG, PNG або WebP, до 8 МБ.',
+    // reviews
+    reviewsTitle: 'Відгуки', reviewsSub: 'На сайті показуються лише відгуки з позначкою «Показувати на сайті». Поки немає жодного, розділ «Відгуки» прихований.',
+    newReview: 'Новий відгук', rName: 'Ім’я учня', rText: 'Текст відгуку', rPhoto: 'Фото (необов’язково)', rLang: 'Мова сайту',
+    rLangBoth: 'Обидві версії', rLangUa: 'Лише українська', rLangEn: 'Лише англійська', rApproved: 'Показувати на сайті', rOrder: 'Порядок (менше число = вище)',
+    approved: 'На сайті', hidden: 'Прихований', approve: 'Показати на сайті', unapprove: 'Сховати з сайту', noReviews: 'Ще немає відгуків.', removePhoto: 'Прибрати фото',
+    // slots
+    slotsTitle: 'Вільний час для пробних уроків', slotsSub: 'Час за Києвом. Учні бачать лише «Вільно». Коли хтось записується, час стає «Заброньовано» і зникає для інших.',
+    date: 'Дата', time: 'Час', repeat: 'Повторювати', weeks1: 'лише цей день', weeksN: (n: number) => `щотижня, ${n} тижнів`,
+    addSlot: 'Додати час', slotAdded: (n: number) => `Додано: ${n}`, slotExists: 'Такий час уже є.',
+    available: 'Вільно', blocked: 'Заблоковано', booked: 'Заброньовано', block: 'Заблокувати', unblock: 'Зробити вільним',
+    noSlots: 'Ще немає вільного часу. Додай перший вище.', pastHidden: 'Минулий час не показується.', pickDate: 'Обери дату і час.',
+    // bookings
+    bookingsTitle: 'Записи на пробний урок', bookingsSub: 'Нові зверху.', all: 'Усі', statusNew: 'Нові', statusDone: 'Проведено', statusCancelled: 'Скасовано',
+    markDone: 'Проведено ✓', markCancelled: 'Скасувати запис', markNew: 'Знову новий', noBookings: 'Поки немає записів.',
+    slot: 'Час уроку', contact: 'Telegram / телефон', testLevel: 'Тест', testSkipped: 'пропущено', testNone: 'не пройдено', siteLang: 'Мова сайту', created: 'Надіслано',
+    cancelFrees: 'Після скасування цей час знову стане вільним для інших.',
+    // prices
+    pricesTitle: 'Ціни на заняття', pricesSub: 'Якщо поле порожнє, на сайті буде написано текст нижче («ціна за запитом»).',
+    priceUa: 'Ціна (українською)', priceEn: 'Ціна (англійською)', fallbackText: 'Текст, коли ціни немає',
+    pricePlaceholderUa: 'наприклад: 400 грн / 50 хв', pricePlaceholderEn: 'e.g. 400 UAH / 50 min',
+  },
+  en: {
+    panel: 'ParaFluent admin', login: 'Log in', email: 'Email', password: 'Password', show: 'Show', hide: 'Hide',
+    wrongLogin: 'Wrong email or password.', tooMany: 'Too many attempts. Try again in 15 minutes.', loginNotSet: 'Login is not set up on the server yet.',
+    logout: 'Log out', viewSite: 'Open the site',
+    nav: { home: 'Home', bookings: 'Bookings', slots: 'Free times', reviews: 'Reviews', texts: 'Texts', photos: 'Photos', prices: 'Prices' },
+    homeHello: 'Hi, Viktoriia! 👋', homeSub: 'What would you like to do?',
+    homeCards: {
+      bookings: 'See new trial lesson bookings', slots: 'Add or remove free times', reviews: 'Add a student review',
+      texts: 'Change the texts on the site', photos: 'Replace photos', prices: 'Set lesson prices',
+    },
+    newBookings: 'new bookings', freeSlots: 'free times coming up',
+    save: 'Save', saving: 'Saving…', saved: 'Saved ✓', saveFail: 'Could not save. Please try again.', nothingChanged: 'Nothing changed',
+    del: 'Delete', cancel: 'Cancel', yesDelete: 'Yes, delete', confirmDelete: 'Delete this for sure? It cannot be undone.',
+    deleted: 'Deleted', add: 'Add', addItem: '+ Add item', removeItem: 'Remove', up: 'Up', down: 'Down', edit: 'Edit', close: 'Close',
+    unsaved: 'You have unsaved changes',
+    textsTitle: 'Site texts', textsSub: 'Ukrainian on the left, English on the right. After “Save” the changes appear on the site straight away.',
+    resetDefault: 'Restore the design text', ua: 'Ukrainian', en: 'English',
+    photosTitle: 'Photos', avatar: 'Your photo (logo and round photo)', hero: 'Hero background', gallery: 'Lesson gallery',
+    replace: 'Replace photo', original: 'Restore original', uploading: 'Uploading…', uploadFail: 'Could not upload the photo.',
+    addPhoto: '+ Add a photo to the gallery', captionUa: 'Caption (Ukrainian)', captionEn: 'Caption (English)', photoHint: 'JPG, PNG or WebP, up to 8 MB.',
+    reviewsTitle: 'Reviews', reviewsSub: 'Only reviews marked “Show on site” appear. While there are none, the Reviews section is hidden.',
+    newReview: 'New review', rName: 'Student name', rText: 'Review text', rPhoto: 'Photo (optional)', rLang: 'Site language',
+    rLangBoth: 'Both versions', rLangUa: 'Ukrainian only', rLangEn: 'English only', rApproved: 'Show on site', rOrder: 'Order (smaller number = higher)',
+    approved: 'On site', hidden: 'Hidden', approve: 'Show on site', unapprove: 'Hide from site', noReviews: 'No reviews yet.', removePhoto: 'Remove photo',
+    slotsTitle: 'Free times for trial lessons', slotsSub: 'Kyiv time. Students only see “Free”. When someone books, the time becomes “Booked” and disappears for others.',
+    date: 'Date', time: 'Time', repeat: 'Repeat', weeks1: 'this day only', weeksN: (n: number) => `weekly, ${n} weeks`,
+    addSlot: 'Add time', slotAdded: (n: number) => `Added: ${n}`, slotExists: 'That time already exists.',
+    available: 'Free', blocked: 'Blocked', booked: 'Booked', block: 'Block', unblock: 'Make free',
+    noSlots: 'No free times yet. Add the first one above.', pastHidden: 'Past times are not shown.', pickDate: 'Choose a date and time.',
+    bookingsTitle: 'Trial lesson bookings', bookingsSub: 'Newest first.', all: 'All', statusNew: 'New', statusDone: 'Done', statusCancelled: 'Cancelled',
+    markDone: 'Done ✓', markCancelled: 'Cancel booking', markNew: 'Mark as new', noBookings: 'No bookings yet.',
+    slot: 'Lesson time', contact: 'Telegram / phone', testLevel: 'Test', testSkipped: 'skipped', testNone: 'not taken', siteLang: 'Site language', created: 'Sent',
+    cancelFrees: 'After cancelling, this time becomes free for others again.',
+    pricesTitle: 'Lesson prices', pricesSub: 'If a field is empty, the site shows the text below (“price on request”).',
+    priceUa: 'Price (Ukrainian)', priceEn: 'Price (English)', fallbackText: 'Text when there is no price',
+    pricePlaceholderUa: 'наприклад: 400 грн / 50 хв', pricePlaceholderEn: 'e.g. 400 UAH / 50 min',
+  },
+};
+export type AStrings = (typeof A)['ua'];
+
+/** Human names for every editable text key, [UA, EN]. */
+export const KEY_LABELS: Record<string, [string, string]> = {
+  kicker: ['Маленький напис над заголовком', 'Small line above the title'], heroTitle: ['Головний заголовок', 'Main title'], heroSub: ['Підзаголовок', 'Subtitle'],
+  ctaTrial: ['Кнопка «Пробний урок»', '“Trial lesson” button'], ctaTiktok: ['Кнопка TikTok', 'TikTok button'], proof: ['Рядок під кнопками', 'Line under the buttons'], photo: ['Опис фото (для незрячих)', 'Photo description (for blind users)'],
+  navAbout: ['Меню: Про мене', 'Menu: About'], navLessons: ['Меню: Заняття', 'Menu: Lessons'], navTranslation: ['Меню: Переклад', 'Menu: Translation'], navContact: ['Меню: Контакт', 'Menu: Contact'],
+  aboutTitle: ['Заголовок', 'Title'], aboutParas: ['Абзаци', 'Paragraphs'], tags: ['Позначки', 'Tags'],
+  whoTitle: ['Назва вкладки', 'Tab name'], groups: ['Картки', 'Cards'], levels: ['Рядок про рівні', 'Levels line'],
+  formatsTitle: ['Назва вкладки', 'Tab name'], formats: ['Картки форматів', 'Format cards'],
+  approachTitle: ['Назва вкладки', 'Tab name'], approachIntro: ['Вступ', 'Intro'], approachListTitle: ['Заголовок списку', 'List title'], approach: ['Список', 'List'],
+  approachNeeds: ['Текст після списку', 'Text after the list'], goal: ['Головна мета (виділений блок)', 'Main goal (highlighted box)'],
+  insideTitle: ['Заголовок', 'Title'], insideSub: ['Підзаголовок', 'Subtitle'], swipeHint: ['Підказка «гортай»', '“Swipe” hint'],
+  trTitle: ['Заголовок', 'Title'], trSub: ['Опис', 'Description'], trPrice: ['Рядок про ціну', 'Price line'], pairs: ['Мовні пари', 'Language pairs'],
+  stepsTitle: ['Заголовок', 'Title'], steps: ['Кроки', 'Steps'], reviewsTitle: ['Заголовок розділу', 'Section title'],
+  bTitle: ['Заголовок', 'Title'], bSub: ['Підзаголовок', 'Subtitle'], quickText: ['Текст у блакитному блоці', 'Text in the blue box'], quickBtn: ['Кнопка Telegram', 'Telegram button'],
+  stepNames: ['Назви 4 кроків', 'Names of the 4 steps'], fName: ['Поле: ім’я', 'Field: name'], fEmail: ['Поле: email', 'Field: email'], fTg: ['Поле: Telegram', 'Field: Telegram'],
+  qWho: ['Питання 1', 'Question 1'], oWho: ['Відповіді на питання 1', 'Answers to question 1'], qGoal: ['Питання 2', 'Question 2'], oGoal: ['Відповіді на питання 2', 'Answers to question 2'],
+  qLevel: ['Питання 3 (рівень)', 'Question 3 (level)'], oLevel: ['Відповіді на питання 3 (останній = «Не знаю»)', 'Answers to question 3 (last = “I don’t know”)'],
+  qHard: ['Питання 4', 'Question 4'], oHard: ['Відповіді на питання 4', 'Answers to question 4'], qFmt: ['Питання 5', 'Question 5'], oFmt: ['Відповіді на питання 5', 'Answers to question 5'],
+  unknownHint: ['Підказка, якщо «Не знаю»', 'Hint when “I don’t know”'], next: ['Кнопка «Далі»', '“Next” button'],
+  skip: ['Кнопка «Пропустити тест»', '“Skip test” button'], testIntro: ['Текст над тестом', 'Text above the test'], qWord: ['Слово «Питання»', 'Word “Question”'],
+  resultLabel: ['Над результатом', 'Above the result'], resultNote: ['Під результатом', 'Under the result'], skippedLevel: ['Якщо тест пропущено', 'If the test is skipped'],
+  chooseTime: ['Кнопка «Обрати час»', '“Choose a time” button'], timeTitle: ['Заголовок вибору часу', 'Time picker title'], noSlots: ['Якщо немає вільного часу', 'When there are no free times'],
+  back: ['Кнопка «Назад»', '“Back” button'], confirm: ['Кнопка «Підтвердити»', '“Confirm” button'], sending: ['Під час надсилання', 'While sending'],
+  doneHi: ['«Дякую» (перед ім’ям)', '“Thank you” (before the name)'], doneTitleNoName: ['Заголовок без імені', 'Title without a name'],
+  doneText1: ['Текст перед датою', 'Text before the date'], doneText2: ['Текст після дати', 'Text after the date'], restart: ['Кнопка «Почати спочатку»', '“Start again” button'],
+  errName: ['Немає імені', 'No name'], errEmail: ['Неправильний email', 'Wrong email'], errSlot: ['Не обрано час', 'No time chosen'], errSlotTaken: ['Час щойно зайняли', 'Time just taken'], errGeneric: ['Інша помилка', 'Other error'],
+  contactTitle: ['Заголовок', 'Title'], contactSub: ['Підзаголовок', 'Subtitle'], fabText: ['Плаваюча кнопка', 'Floating button'], fabLabel: ['Плаваюча кнопка (для незрячих)', 'Floating button (for blind users)'],
+  footerName: ['Ім’я у футері', 'Name in the footer'], footerTag: ['Гасло у футері', 'Footer slogan'],
+  metaTitle: ['Назва в Google і на вкладці', 'Title in Google and the browser tab'], metaDescription: ['Опис у Google', 'Description in Google'],
+  carouselLabel: ['Каруселька', 'Carousel'], prevLabel: ['Стрілка назад', 'Back arrow'], nextLabel: ['Стрілка вперед', 'Forward arrow'], bStepsLabel: ['Кроки запису', 'Booking steps'],
+  closeLabel: ['Закрити', 'Close'], openImage: ['Відкрити фото', 'Open photo'], skipLink: ['Перейти до змісту', 'Skip to content'], langLabel: ['Перемикач мови', 'Language switch'],
+  priceOnRequest: ['Текст, коли ціни немає', 'Text when there is no price'],
+};
+
+/** Names for fields inside list items. */
+export const FIELD_LABELS: Record<string, [string, string]> = {
+  title: ['Заголовок', 'Title'], subtitle: ['Підзаголовок', 'Subtitle'], bullets: ['Пункти', 'Bullet points'], text: ['Текст', 'Text'],
+  price: ['Ціна', 'Price'], n: ['Номер', 'Number'], label: ['Назва', 'Name'],
+};
