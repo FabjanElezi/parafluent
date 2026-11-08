@@ -28,9 +28,9 @@ export function idFrom(raw: string): number | null {
   return Number.isInteger(n) && n > 0 ? n : null;
 }
 
-/** Only our own Blob uploads (or the bundled /public images) are accepted as image URLs. */
-export function isAllowedImageUrl(url: string): boolean {
-  if (/^\/[\w\-./]+\.(jpe?g|png|webp|gif)$/i.test(url)) return true;
+/** Only our own Blob uploads (or the bundled /public files) are accepted as file URLs. */
+export function isAllowedFileUrl(url: string): boolean {
+  if (/^\/[\w\-./]+\.(jpe?g|png|webp|gif|pdf)$/i.test(url)) return true;
   try {
     const u = new URL(url);
     return u.protocol === 'https:' && u.hostname.endsWith('.public.blob.vercel-storage.com');
@@ -43,3 +43,6 @@ export async function deleteBlob(url: string | null | undefined) {
   try { if (new URL(url).hostname.endsWith('.public.blob.vercel-storage.com')) await del(url); }
   catch (e) { console.error('[blob] delete failed', e instanceof Error ? e.message : e); }
 }
+
+/** @deprecated name kept for older imports */
+export const isAllowedImageUrl = isAllowedFileUrl;

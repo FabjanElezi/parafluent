@@ -3,7 +3,7 @@ import type { Content } from '@/lib/content';
 import { LINKS } from '@/lib/site';
 import { SendIcon } from './icons';
 
-export default function Hero({ t, avatar, hero }: { t: Content; avatar: string; hero: string }) {
+export default function Hero({ t, avatar, hero, bookingOn = true }: { t: Content; avatar: string; hero: string; bookingOn?: boolean }) {
   return (
     <div className="relative isolate overflow-hidden">
       <Image src={hero} alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
@@ -14,7 +14,7 @@ export default function Hero({ t, avatar, hero }: { t: Content; avatar: string; 
           <h1 className="m-0 font-display text-[clamp(36px,6vw,54px)] font-bold leading-[1.12] text-white">{t.heroTitle}</h1>
           <p className="m-0 max-w-[560px] text-[19px] leading-[1.6] text-hero-sub">{t.heroSub}</p>
           <div className="mt-2 flex flex-wrap gap-3">
-            <a href="#trial" className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-brand px-[26px] text-base font-bold text-white no-underline hover:bg-brand-dark hover:text-white">
+            <a href={bookingOn ? '#trial' : LINKS.telegram} {...(bookingOn ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-brand px-[26px] text-base font-bold text-white no-underline hover:bg-brand-dark hover:text-white">
               <SendIcon />
               {t.ctaTrial}
             </a>

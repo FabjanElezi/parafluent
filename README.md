@@ -20,6 +20,10 @@ Built with Next.js 16, TypeScript, Tailwind 4, Neon Postgres and Vercel Blob (al
      While there are none, the Reviews section is hidden on the site.
    - **Тексти (Texts):** change any text on the site. Ukrainian on the left, English on the right. Press **Зберегти**.
    - **Фото (Photos):** change your photo, the background photo, and the lesson gallery pictures.
+   - **Матеріали (Free materials):** free PDFs people can download (checklists, phrases, exercises). Press **+ Новий матеріал**,
+     choose the PDF, write a title and a short description, optionally add a cover picture, press **Зберегти**.
+     You can see how many times each one was downloaded. Hide one with **Сховати з сайту**.
+   - **Розділи сайту (Site sections):** switch whole parts of the page off or on (for example Translation). Nothing is deleted.
    - **Ціни (Prices):** write a price for each lesson format. Leave it empty to show "price on request via Telegram".
 4. Changes appear on the site straight away (refresh the page). No need to call anyone.
 5. The **UA | EN** button at the top switches the admin panel language.
@@ -65,6 +69,10 @@ Never commit `.env.local`.
   Every admin page and every `/api/admin/*` route also checks the signed `pf_admin` cookie on the server.
 - Booking (`/api/booking`): server-side validation, honeypot field, "filled too fast" check, rate limit per hashed IP,
   and an atomic `UPDATE … WHERE status = 'available'` so one slot can never be booked twice. The level test is scored on the server.
+- Uploads go straight from the browser to Vercel Blob (`/api/admin/blob` hands out short-lived tokens to a signed-in admin only),
+  so files larger than Vercel's 4.5 MB request limit work (images up to 15 MB, PDFs up to 30 MB).
+- Free materials: `materials` table; `/api/materials/[id]/download` counts the download and redirects to the PDF.
+  Hidden sections are stored in `site_settings` (`hidden_sections`).
 - Telegram notification runs after the response (`after()`), with a timeout, and can never break a booking.
 
 ### Where bookings go

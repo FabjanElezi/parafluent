@@ -1,7 +1,8 @@
 import 'server-only';
 import { hasDb, query } from './db';
 import { DEFAULTS, DEFAULT_GALLERY, DEFAULT_IMAGES, EDITABLE_KEYS, type Content, type ImageKey, type Lang } from './content';
-import type { GalleryImage, Review, Slot } from './types';
+import { SECTION_IDS, type SectionId } from './content';
+import type { GalleryImage, Material, Review, Slot } from './types';
 
 function warn(where: string, e: unknown) {
   console.error(`[data] ${where} failed, using defaults:`, e instanceof Error ? e.message : e);
@@ -52,4 +53,23 @@ export async function getAvailableSlots(): Promise<Slot[]> {
   return query<Slot>(
     `SELECT id, starts_at, status FROM slots WHERE status = 'available' AND starts_at > now()
      ORDER BY starts_at LIMIT 200`);
+}
+
+/** Visible free materials for this language (or for both), in Viktoriia's order. */
+export async function getMaterials(lang: Lang): Promise<Material[]> {
+  if (!hasDb()) return [];
+  try {
+    return await query<Material>(
+      `SELECT * FROM materials WHERE visible = true AND lang IN ($1, 'both') ORDER BY sort_order, id`, [lang]);
+  } catch (e) { warn('getMaterials', e); return []; }
+}
+
+/** Sections switched off in the admin. */
+export async function getHiddenSections(): Promise<Set<SectionId>> {
+  if (!hasDb()) return new Set();
+  try {
+    const rows = await query<{ value: unknown }>(`SELECT value FROM site_settings WHERE key = 'hidden_sections'`);
+    const v = rows[0]?.value;
+    return new Set(Array.isArray(v) ? v.filter((x): x is SectionId => (SECTION_IDS as readonly string[]).includes(x)) : []);
+  } catch (e) { warn('getHiddenSections', e); return new Set(); }
 }

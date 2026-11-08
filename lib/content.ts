@@ -25,6 +25,9 @@ const EXTRA = {
     langLabel: 'Мова',
     priceOnRequest: 'Ціна — у Telegram',
     contactEmail: '',
+    materialsTitle: 'Безкоштовні матеріали',
+    materialsSub: 'Корисні матеріали від мене: завантажуй безкоштовно та практикуй англійську у своєму темпі.',
+    materialsBtn: 'Завантажити безкоштовно',
     metaTitle: 'ParaFluent – англійська онлайн з Вікторією',
     metaDescription: 'Англійська онлайн для підлітків і дорослих, підготовка до НМТ, рівні A1–B2. Безкоштовний пробний урок 15–20 хв. Письмовий переклад EN↔UA, ES↔UA, EN↔ES.',
   },
@@ -43,6 +46,9 @@ const EXTRA = {
     langLabel: 'Language',
     priceOnRequest: 'Price on request via Telegram',
     contactEmail: '',
+    materialsTitle: 'Free materials',
+    materialsSub: 'Useful materials from me: download them for free and practise English at your own pace.',
+    materialsBtn: 'Download for free',
     metaTitle: 'ParaFluent – English with Viktoriia',
     metaDescription: 'Online English lessons for teenagers and adults, NMT preparation, levels A1–B2. Free 15–20 min trial lesson. Written translation EN↔UA, ES↔UA, EN↔ES.',
   },
@@ -86,6 +92,7 @@ export const SECTIONS: { id: string; label: [string, string]; keys: ContentKey[]
   { id: 'formats', label: ['Формати занять', 'Lesson formats'], keys: ['formatsTitle', 'formats'] },
   { id: 'approach', label: ['Мій підхід', 'My approach'], keys: ['approachTitle', 'approachIntro', 'approachListTitle', 'approach', 'approachNeeds', 'goal'] },
   { id: 'gallery', label: ['Як виглядають уроки', 'Lesson gallery'], keys: ['insideTitle', 'insideSub', 'swipeHint'] },
+  { id: 'materials', label: ['Безкоштовні матеріали', 'Free materials'], keys: ['materialsTitle', 'materialsSub', 'materialsBtn'] },
   { id: 'translation', label: ['Переклад', 'Translation'], keys: ['trTitle', 'trSub', 'trPrice', 'pairs'] },
   { id: 'steps', label: ['Як почати', 'How to start'], keys: ['stepsTitle', 'steps'] },
   { id: 'reviews', label: ['Відгуки', 'Reviews'], keys: ['reviewsTitle'] },
@@ -99,6 +106,10 @@ export const SECTIONS: { id: string; label: [string, string]; keys: ContentKey[]
 ];
 
 export const EDITABLE_KEYS = new Set<string>(SECTIONS.flatMap((s) => s.keys).concat(['priceOnRequest']));
+
+/** Page sections Viktoriia can switch off in /admin → "Розділи сайту". */
+export const SECTION_IDS = ['about', 'lessons', 'gallery', 'materials', 'translation', 'steps', 'reviews', 'booking', 'contact'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
 
 export function isLang(v: unknown): v is Lang {
   return v === 'ua' || v === 'en';

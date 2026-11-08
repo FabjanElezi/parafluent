@@ -61,3 +61,28 @@ CREATE TABLE IF NOT EXISTS bookings (
 CREATE INDEX IF NOT EXISTS bookings_created_idx ON bookings (created_at DESC);
 CREATE INDEX IF NOT EXISTS bookings_ip_idx ON bookings (ip_hash, created_at);
 CREATE INDEX IF NOT EXISTS slots_starts_idx ON slots (starts_at);
+
+-- Free materials (PDF checklists, phrasebooks...) that visitors can download
+CREATE TABLE IF NOT EXISTS materials (
+  id             SERIAL PRIMARY KEY,
+  title_ua       TEXT NOT NULL DEFAULT '',
+  title_en       TEXT NOT NULL DEFAULT '',
+  description_ua TEXT NOT NULL DEFAULT '',
+  description_en TEXT NOT NULL DEFAULT '',
+  file_url       TEXT NOT NULL,
+  file_name      TEXT NOT NULL DEFAULT '',
+  file_size      INT  NOT NULL DEFAULT 0,
+  cover_url      TEXT,
+  lang           TEXT NOT NULL DEFAULT 'both' CHECK (lang IN ('ua', 'en', 'both')),
+  visible        BOOLEAN NOT NULL DEFAULT true,
+  sort_order     INT NOT NULL DEFAULT 0,
+  downloads      INT NOT NULL DEFAULT 0,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- Small settings, e.g. which page sections are hidden
+CREATE TABLE IF NOT EXISTS site_settings (
+  key        TEXT PRIMARY KEY,
+  value      JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

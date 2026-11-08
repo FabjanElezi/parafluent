@@ -64,26 +64,41 @@ export function useConfirm() {
   return { ask, dialog };
 }
 
-/** Big "choose photo" button that uploads to Vercel Blob and returns the URL. */
-export function UploadButton({ folder, label, onUploaded, className }: { folder: string; label: string; onUploaded: (url: string) => void | Promise<void>; className?: string }) {
+/** Big "choose file" button: uploads straight from the browser to Vercel Blob (no 4.5 MB limit) and returns the URL. */
+export function UploadButton({ folder, label, onUploaded, className, kind = 'image' }: {
+  folder: string; label: string; onUploaded: (url: string, file: File) => void | Promise<void>; className?: string; kind?: 'image' | 'pdf';
+}) {
   const { s } = useA();
   const [busy, setBusy] = useState(false);
   const ref = useRef<HTMLInputElement>(null);
+  const maxMB = kind === 'pdf' ? 30 : 15;
   const onFile = async (f: File | undefined) => {
     if (!f) return;
-    if (f.size > 8 * 1024 * 1024) { toast.error(s.uploadFail + ' (max 8 MB)'); return; }
+    if (f.size > maxMB * 1024 * 1024) { toast.error(`${s.uploadFail} (max ${maxMB} MB)`); return; }
     setBusy(true);
-    const fd = new FormData();
-    fd.append('file', f);
-    fd.append('folder', folder);
-    const res = await api<{ url: string }>('/api/admin/upload', 'POST', fd, s.uploadFail);
-    if (res?.url) await onUploaded(res.url);
-    setBusy(false);
-    if (ref.current) ref.current.value = '';
+    try {
+      const { upload } = await import('@vercel/blob/client');
+      const dot = f.name.lastIndexOf('.');
+      const ext = (dot > 0 ? f.name.slice(dot + 1) : kind === 'pdf' ? 'pdf' : 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+      // keep a readable file name (visitors see it when they download), Latin letters only
+      const base = (dot > 0 ? f.name.slice(0, dot) : f.name).normalize('NFKD').replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'file';
+      const blob = await upload(`${folder}/${base}.${ext}`, f, {
+        access: 'public',
+        handleUploadUrl: '/api/admin/blob',
+        contentType: f.type || undefined,
+        multipart: f.size > 5 * 1024 * 1024,
+      });
+      await onUploaded(blob.url, f);
+    } catch (e) {
+      toast.error(`${s.uploadFail}${e instanceof Error && e.message ? ` (${e.message})` : ''}`);
+    } finally {
+      setBusy(false);
+      if (ref.current) ref.current.value = '';
+    }
   };
   return (
     <>
-      <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp,image/gif" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => onFile(e.target.files?.[0])} />
+      <input ref={ref} type="file" accept={kind === 'pdf' ? 'application/pdf' : 'image/jpeg,image/png,image/webp,image/gif'} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => onFile(e.target.files?.[0])} />
       <button type="button" disabled={busy} onClick={() => ref.current?.click()} className={className ?? btn.primary}>
         {busy ? s.uploading : label}
       </button>

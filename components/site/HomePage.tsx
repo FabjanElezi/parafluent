@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getApprovedReviews, getContent, getGallery, getImages } from '@/lib/data';
+import { getApprovedReviews, getContent, getGallery, getHiddenSections, getImages, getMaterials } from '@/lib/data';
 import type { Content, Lang } from '@/lib/content';
 import { LINKS, SITE_URL } from '@/lib/site';
 import Header from './Header';
@@ -10,6 +10,7 @@ import Gallery from './Gallery';
 import Translation from './Translation';
 import Steps from './Steps';
 import Reviews from './Reviews';
+import Materials from './Materials';
 import Booking from './Booking';
 import { Contact, Footer, TelegramFab } from './Contact';
 
@@ -81,25 +82,27 @@ function jsonLd(t: Content, lang: Lang, avatar: string) {
 }
 
 export default async function HomePage({ lang }: { lang: Lang }) {
-  const [t, images, gallery, reviews] = await Promise.all([
-    getContent(lang), getImages(), getGallery(), getApprovedReviews(lang),
+  const [t, images, gallery, reviews, materials, hidden] = await Promise.all([
+    getContent(lang), getImages(), getGallery(), getApprovedReviews(lang), getMaterials(lang), getHiddenSections(),
   ]);
+  const show = (id: Parameters<typeof hidden.has>[0]) => !hidden.has(id);
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold">
         {t.skipLink}
       </a>
-      <Header t={t} lang={lang} avatar={images.avatar} />
+      <Header t={t} lang={lang} avatar={images.avatar} hidden={[...hidden]} />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero t={t} avatar={images.avatar} hero={images.hero} />
-        <About t={t} />
-        <LessonsCarousel t={t} />
-        <Gallery t={t} lang={lang} items={gallery} />
-        <Translation t={t} />
-        <Steps t={t} />
-        <Reviews t={t} reviews={reviews} />
-        <Booking t={t} lang={lang} />
-        <Contact t={t} />
+        <Hero t={t} avatar={images.avatar} hero={images.hero} bookingOn={show('booking')} />
+        {show('about') && <About t={t} />}
+        {show('lessons') && <LessonsCarousel t={t} />}
+        {show('gallery') && <Gallery t={t} lang={lang} items={gallery} />}
+        {show('materials') && <Materials t={t} lang={lang} items={materials} />}
+        {show('translation') && <Translation t={t} />}
+        {show('steps') && <Steps t={t} />}
+        {show('reviews') && <Reviews t={t} reviews={reviews} />}
+        {show('booking') && <Booking t={t} lang={lang} />}
+        {show('contact') && <Contact t={t} />}
       </main>
       <Footer t={t} />
       <TelegramFab t={t} />

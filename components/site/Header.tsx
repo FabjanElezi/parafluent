@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import type { Content, Lang } from '@/lib/content';
 
-export default function Header({ t, lang, avatar }: { t: Content; lang: Lang; avatar: string }) {
+export default function Header({ t, lang, avatar, hidden = [] }: { t: Content; lang: Lang; avatar: string; hidden?: string[] }) {
   const links = [
     { href: '#about', label: t.navAbout },
     { href: '#lessons', label: t.navLessons },
     { href: '#translation', label: t.navTranslation },
     { href: '#contact', label: t.navContact },
-  ];
+  ].filter((l) => !hidden.includes(l.href === '#lessons' ? 'lessons' : l.href.slice(1)));
   const pill = 'inline-flex min-h-9 min-w-11 items-center justify-center rounded-full px-2 text-sm font-bold no-underline';
   const on = `${pill} bg-brand text-white hover:text-white`;
   const off = `${pill} text-brand hover:bg-chip`;
