@@ -1,0 +1,9 @@
+.env
+.env*.local
+.env.production
+.claude
+CLAUDE.md
+CLAUDE_CODE_PROMPT.md
+design/design-preview.dc.html
+node_modules
+.next
