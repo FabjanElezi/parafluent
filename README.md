@@ -1,7 +1,7 @@
 # ParaFluent
 
 Website for **ParaFluent**, Viktoriia's online English lessons and translation.
-Ukrainian at `/`, English at `/en`, admin panel at `/admin`.
+Live at **https://parafluent.me**: Ukrainian at `/`, English at `/en`, admin panel at `/admin`.
 
 Built with Next.js 16, TypeScript, Tailwind 4, Neon Postgres and Vercel Blob (all free tiers).
 
@@ -9,7 +9,7 @@ Built with Next.js 16, TypeScript, Tailwind 4, Neon Postgres and Vercel Blob (al
 
 ## For Viktoriia: how to use the admin panel
 
-1. Open **https://parafluent.vercel.app/admin** (later: **https://parafluent.me/admin**).
+1. Open **https://parafluent.me/admin**.
 2. Type your **email** and **password** (Fabjo gives them to you) and press **Увійти**.
 3. You see big buttons. Pick what you want to do:
    - **Записи (Bookings):** everyone who booked a free trial lesson, newest first, with all their answers and test level.
