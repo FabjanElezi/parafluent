@@ -1,5 +1,5 @@
 export type GalleryImage = { id: number; url: string; caption_ua: string; caption_en: string; sort_order: number };
-export type Review = { id: number; name: string; text: string; photo_url: string | null; lang: 'ua' | 'en' | 'both'; approved: boolean; sort_order: number; created_at: string; source?: string; image_url?: string | null };
+export type Review = { id: number; name: string; text: string; photo_url: string | null; lang: 'ua' | 'en' | 'both'; approved: boolean; sort_order: number; created_at: string; source?: string; image_url?: string | null; rating?: number | null };
 export type Material = {
   id: number; title_ua: string; title_en: string; description_ua: string; description_en: string;
   file_url: string; file_name: string; file_size: number; cover_url: string | null;

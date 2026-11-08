@@ -94,3 +94,6 @@ CREATE INDEX IF NOT EXISTS reviews_ip_idx ON reviews (ip_hash, created_at);
 
 -- Reviews can be a screenshot (e.g. from Instagram/Telegram) instead of / in addition to text
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS image_url TEXT;
+
+-- Star rating 1–5 (optional: screenshots and older reviews may have none)
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS rating SMALLINT;

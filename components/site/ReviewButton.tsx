@@ -2,6 +2,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Content, Lang } from '@/lib/content';
 import { CloseIcon } from './icons';
+import { StarPicker } from './Stars';
 
 /** Shrinks a phone photo to max 800px JPEG in the browser (fast upload, small file, no HEIC/EXIF surprises). */
 async function shrinkPhoto(file: File): Promise<Blob> {
@@ -30,7 +31,8 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
   const [text, setText] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
-  const [errors, setErrors] = useState<{ name?: string; text?: string; consent?: string; photo?: string; form?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; text?: string; consent?: string; photo?: string; rating?: string; form?: string }>({});
+  const [rating, setRating] = useState<number | null>(null);
   const [photo, setPhoto] = useState<Blob | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -69,17 +71,19 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const er: typeof errors = {};
+    if (!rating) er.rating = t.errRating;
     if (!name.trim()) er.name = t.errName;
     if (text.trim().length < 3) er.text = t.errReviewText;
     if (!consent) er.consent = t.errConsent;
     setErrors(er);
+    if (er.rating) { document.querySelector<HTMLInputElement>(`#${CSS.escape(id)}-stars input`)?.focus(); return; }
     if (er.name) { document.getElementById(`${id}-name`)?.focus(); return; }
     if (er.text) { document.getElementById(`${id}-text`)?.focus(); return; }
     if (er.consent) return;
     setSending(true);
     try {
       const fd = new FormData();
-      fd.append('name', name); fd.append('text', text); fd.append('consent', String(consent));
+      fd.append('name', name); fd.append('text', text); fd.append('consent', String(consent)); fd.append('rating', String(rating ?? ''));
       fd.append('website', website); fd.append('lang', lang); fd.append('startedAt', String(startedAt.current));
       if (photo) fd.append('photo', photo, 'photo.jpg');
       const r = await fetch('/api/reviews', { method: 'POST', body: fd });
@@ -88,7 +92,7 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
         setErrors(String(d.error || '').startsWith('photo') ? { photo: t.reviewPhotoErr } : { form: t.errGeneric });
         return;
       }
-      setDone(true); setName(''); setText(''); setConsent(false); removePhoto();
+      setDone(true); setName(''); setText(''); setConsent(false); setRating(null); removePhoto();
     } catch { setErrors({ form: t.errGeneric }); }
     finally { setSending(false); }
   };
@@ -122,6 +126,11 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
                 <p role="status" className="m-0 rounded-[14px] bg-green-50 px-4 py-4 text-base font-semibold text-green-900">{t.reviewThanks}</p>
               ) : (
                 <>
+                  <div id={`${id}-stars`} className="flex flex-col gap-1">
+                    <StarPicker value={rating} legend={t.reviewRating} starLabel={(n) => t.ratingLabel.replace('{n}', String(n))} invalid={Boolean(errors.rating)}
+                      onChange={(v) => { setRating(v); if (errors.rating) setErrors((x) => ({ ...x, rating: undefined })); }} />
+                    {errors.rating && <p role="alert" className="m-0 text-sm font-semibold text-red-700">{errors.rating}</p>}
+                  </div>
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor={`${id}-name`} className="text-[15px] font-bold">{t.reviewName} <span aria-hidden="true" className="text-brand">*</span></label>
                     <input id={`${id}-name`} value={name} maxLength={80} autoComplete="given-name" aria-invalid={errors.name ? true : undefined}

@@ -11,8 +11,8 @@ export async function POST(req: Request) {
     const f = reviewFields(b);
     if ('error' in f) return fail(f.error!);
     const rows = await query<Review>(
-      `INSERT INTO reviews (name, text, photo_url, lang, approved, sort_order, image_url) VALUES ($1, $2, $3, $4, $5, $6, $7)
-       RETURNING id, name, text, photo_url, image_url, lang, approved, sort_order, created_at, source`, [...f.values]);
+      `INSERT INTO reviews (name, text, photo_url, lang, approved, sort_order, image_url, rating) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+       RETURNING id, name, text, photo_url, image_url, rating, lang, approved, sort_order, created_at, source`, [...f.values]);
     refreshSite();
     return Response.json({ review: rows[0] });
   });

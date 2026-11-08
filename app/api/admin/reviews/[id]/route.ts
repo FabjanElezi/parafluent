@@ -18,8 +18,8 @@ export async function PATCH(req: Request, ctx: Ctx) {
     const old = await query<{ photo_url: string | null; image_url: string | null }>('SELECT photo_url, image_url FROM reviews WHERE id = $1', [id]);
     if (!old[0]) return fail('Not found', 404);
     const rows = await query<Review>(
-      `UPDATE reviews SET name = $2, text = $3, photo_url = $4, lang = $5, approved = $6, sort_order = $7, image_url = $8 WHERE id = $1
-       RETURNING id, name, text, photo_url, image_url, lang, approved, sort_order, created_at, source`, [id, ...f.values]);
+      `UPDATE reviews SET name = $2, text = $3, photo_url = $4, lang = $5, approved = $6, sort_order = $7, image_url = $8, rating = $9 WHERE id = $1
+       RETURNING id, name, text, photo_url, image_url, rating, lang, approved, sort_order, created_at, source`, [id, ...f.values]);
     if (old[0].photo_url && old[0].photo_url !== f.values[2]) await deleteBlob(old[0].photo_url);
     if (old[0].image_url && old[0].image_url !== f.values[6]) await deleteBlob(old[0].image_url);
     refreshSite();

@@ -4,10 +4,11 @@ import toast from 'react-hot-toast';
 import type { Review } from '@/lib/types';
 import { useA } from './AdminLang';
 import { PageTitle, UploadButton, api, btn, card, input, textarea, useConfirm } from './ui';
+import { StarPicker, StarRow } from '../site/Stars';
 
-type Draft = { name: string; text: string; photo_url: string; image_url: string; lang: Review['lang']; approved: boolean; sort_order: number };
-const EMPTY: Draft = { name: '', text: '', photo_url: '', image_url: '', lang: 'both', approved: true, sort_order: 0 };
-const toDraft = (r: Review): Draft => ({ name: r.name, text: r.text, photo_url: r.photo_url ?? '', image_url: r.image_url ?? '', lang: r.lang, approved: r.approved, sort_order: r.sort_order });
+type Draft = { name: string; text: string; photo_url: string; image_url: string; rating: number | null; lang: Review['lang']; approved: boolean; sort_order: number };
+const EMPTY: Draft = { name: '', text: '', photo_url: '', image_url: '', rating: 5, lang: 'both', approved: true, sort_order: 0 };
+const toDraft = (r: Review): Draft => ({ name: r.name, text: r.text, photo_url: r.photo_url ?? '', image_url: r.image_url ?? '', rating: r.rating ?? null, lang: r.lang, approved: r.approved, sort_order: r.sort_order });
 
 export default function ReviewsEditor({ initial }: { initial: Review[] }) {
   const { s } = useA();
@@ -65,6 +66,8 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
   const form = (
     <div className={`${card} flex flex-col gap-4 border-brand`}>
       <h2 className="m-0 text-xl font-bold">{editing === 'new' ? s.newReview : s.edit}</h2>
+      <StarPicker value={draft.rating} onChange={(v) => setDraft((d) => ({ ...d, rating: v }))} legend={s.rStars}
+        starLabel={(n) => `${n} / 5`} noneLabel={s.rNoStars} size={32} />
       <label className="flex flex-col gap-1.5 font-bold">{s.rName}
         <input value={draft.name} maxLength={120} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={input} />
       </label>
@@ -127,6 +130,7 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {r.photo_url && <img src={r.photo_url} alt="" className="h-12 w-12 rounded-full object-cover" />}
                   <p className="m-0 text-lg font-bold">{r.name || (r.image_url ? s.rScreenshotOnly : '—')}</p>
+                  {r.rating ? <StarRow rating={r.rating} label={`${r.rating} / 5`} /> : null}
                   <span className={`rounded-full px-3 py-1 text-sm font-bold ${r.approved ? 'bg-green-100 text-green-900' : 'bg-gray-200 text-gray-700'}`}>{r.approved ? s.approved : s.hidden}</span>
                   <span className="rounded-full bg-chip px-3 py-1 text-sm font-bold text-chip-ink">{r.lang === 'both' ? 'UA + EN' : r.lang.toUpperCase()}</span>
                   {r.source === 'site' && !r.approved && <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">✉ {s.fromSite}</span>}

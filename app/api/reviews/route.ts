@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       const f = await req.formData();
       b = {
         name: f.get('name'), text: f.get('text'), website: f.get('website'), lang: f.get('lang'),
-        consent: f.get('consent') === 'true', startedAt: Number(f.get('startedAt')),
+        consent: f.get('consent') === 'true', startedAt: Number(f.get('startedAt')), rating: Number(f.get('rating')),
       };
       const p = f.get('photo');
       photo = p instanceof File && p.size > 0 ? p : null;
@@ -56,6 +56,8 @@ export async function POST(req: Request) {
   if (!name) return bad('name');
   if (text.length < 3) return bad('text');
   if (b.consent !== true) return bad('consent');
+  const rating = Number(b.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return bad('rating');
 
   const ip = (await headers()).get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   const ipHash = createHash('sha256').update(ip + (process.env.AUTH_SECRET ?? '')).digest('hex').slice(0, 32);
@@ -78,21 +80,21 @@ export async function POST(req: Request) {
   }
 
   const [row] = await query<{ id: number }>(
-    `INSERT INTO reviews (name, text, lang, approved, sort_order, source, ip_hash, photo_url)
-     VALUES ($1, $2, 'both', false, 0, 'site', $3, $4) RETURNING id`, [name, text, ipHash, photoUrl]);
+    `INSERT INTO reviews (name, text, lang, approved, sort_order, source, ip_hash, photo_url, rating)
+     VALUES ($1, $2, 'both', false, 0, 'site', $3, $4, $5) RETURNING id`, [name, text, ipHash, photoUrl, rating]);
 
   after(async () => {
     const site = process.env.NEXT_PUBLIC_SITE_URL || '';
     const html =
       `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1B2A3A">` +
       `<h2 style="color:#1F3A5F;margin:0 0 12px">Новий відгук на сайті</h2>` +
-      `<p style="margin:0 0 6px"><b>${escapeHtml(name)}</b> (${lang === 'en' ? 'EN' : 'UA'})${photoUrl ? ' · з фото' : ''}:</p>` +
+      `<p style="margin:0 0 6px"><b>${escapeHtml(name)}</b> (${lang === 'en' ? 'EN' : 'UA'})${photoUrl ? ' · з фото' : ''} · <span style="color:#E0A21B">${'★'.repeat(rating)}</span><span style="color:#C9D6E6">${'★'.repeat(5 - rating)}</span>:</p>` +
       (photoUrl ? `<p style="margin:0 0 10px"><img src="${escapeHtml(photoUrl)}" alt="" width="96" height="96" style="border-radius:50%;object-fit:cover"></p>` : '') +
       `<p style="margin:0 0 16px;white-space:pre-line;background:#F6F9FD;padding:12px 14px;border-radius:10px">${escapeHtml(text)}</p>` +
       `<p style="margin:0">Він ще <b>не</b> на сайті. ${site ? `<a href="${escapeHtml(site)}/admin/reviews" style="color:#2F5E9E">Відкрити «Відгуки» в адмін-панелі</a>` : ''} і натиснути «Показати на сайті», якщо все добре.</p></div>`;
     await Promise.all([
-      notifyEmail({ subject: `Новий відгук від ${name} (чекає схвалення)`, html }),
-      notifyTelegram(`📝 <b>Новий відгук</b> (#${row.id}, чекає схвалення)\n<b>${escapeHtml(name)}:</b> ${escapeHtml(text.slice(0, 600))}`),
+      notifyEmail({ subject: `Новий відгук ${'★'.repeat(rating)} від ${name} (чекає схвалення)`, html }),
+      notifyTelegram(`📝 <b>Новий відгук</b> ${'⭐'.repeat(rating)} (#${row.id}, чекає схвалення)\n<b>${escapeHtml(name)}:</b> ${escapeHtml(text.slice(0, 600))}`),
     ]);
   });
 
