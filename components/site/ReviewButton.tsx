@@ -3,6 +3,20 @@ import { useEffect, useId, useRef, useState } from 'react';
 import type { Content, Lang } from '@/lib/content';
 import { CloseIcon } from './icons';
 
+/** Shrinks a phone photo to max 800px JPEG in the browser (fast upload, small file, no HEIC/EXIF surprises). */
+async function shrinkPhoto(file: File): Promise<Blob> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+    const scale = Math.min(1, 800 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d'); if (!ctx) throw new Error('no canvas');
+    ctx.drawImage(img, 0, 0, w, h);
+    return await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.85));
+  } finally { URL.revokeObjectURL(url); }
+}
+
 const inputCls = 'w-full min-h-12 rounded-[14px] border border-input-line bg-white px-3.5 text-base text-ink outline-none focus:border-brand aria-[invalid=true]:border-red-600';
 
 /** "Leave a review" button + small pop-up form. Reviews wait for Viktoriia's approval. */
@@ -16,7 +30,10 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
   const [text, setText] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState(''); // honeypot
-  const [errors, setErrors] = useState<{ name?: string; text?: string; consent?: string; form?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; text?: string; consent?: string; photo?: string; form?: string }>({});
+  const [photo, setPhoto] = useState<Blob | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -31,6 +48,24 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
 
   const close = () => { setOpen(false); opener.current?.focus(); };
 
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
+
+  const pickPhoto = async (f: File | undefined) => {
+    setErrors((x) => ({ ...x, photo: undefined }));
+    if (!f) return;
+    try {
+      const small = await shrinkPhoto(f);
+      setPhoto(small);
+      setPreview(URL.createObjectURL(small));
+    } catch {
+      setPhoto(null); setPreview(null);
+      setErrors((x) => ({ ...x, photo: t.reviewPhotoErr }));
+    } finally {
+      if (fileRef.current) fileRef.current.value = '';
+    }
+  };
+  const removePhoto = () => { setPhoto(null); setPreview(null); };
+
   const send = async (e: React.FormEvent) => {
     e.preventDefault();
     const er: typeof errors = {};
@@ -43,12 +78,17 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
     if (er.consent) return;
     setSending(true);
     try {
-      const r = await fetch('/api/reviews', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, text, consent, website, lang, startedAt: startedAt.current }),
-      });
-      if (!r.ok) { setErrors({ form: t.errGeneric }); return; }
-      setDone(true); setName(''); setText(''); setConsent(false);
+      const fd = new FormData();
+      fd.append('name', name); fd.append('text', text); fd.append('consent', String(consent));
+      fd.append('website', website); fd.append('lang', lang); fd.append('startedAt', String(startedAt.current));
+      if (photo) fd.append('photo', photo, 'photo.jpg');
+      const r = await fetch('/api/reviews', { method: 'POST', body: fd });
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        setErrors(String(d.error || '').startsWith('photo') ? { photo: t.reviewPhotoErr } : { form: t.errGeneric });
+        return;
+      }
+      setDone(true); setName(''); setText(''); setConsent(false); removePhoto();
     } catch { setErrors({ form: t.errGeneric }); }
     finally { setSending(false); }
   };
@@ -96,6 +136,20 @@ export default function ReviewButton({ t, lang, tone = 'light' }: { t: Content; 
                       onChange={(e) => { setText(e.target.value); if (errors.text) setErrors((x) => ({ ...x, text: undefined })); }}
                       className={`${inputCls} py-3 leading-[1.5]`} />
                     {errors.text && <p id={`${id}-text-err`} className="m-0 text-sm font-semibold text-red-700">{errors.text}</p>}
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    <span className="text-[15px] font-bold">{t.reviewPhoto}</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      {preview && <img src={preview} alt="" className="h-16 w-16 rounded-full border border-card-line object-cover" />}
+                      <input ref={fileRef} id={`${id}-photo`} type="file" accept="image/*" className="sr-only" onChange={(e) => pickPhoto(e.target.files?.[0])} />
+                      <label htmlFor={`${id}-photo`} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 border-input-line bg-white px-4 text-[15px] font-bold text-brand hover:border-brand">
+                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="15" rx="3" /><circle cx="12" cy="12.5" r="3.5" /><path d="M8 5l1.5-2h5L16 5" /></svg>
+                        {preview ? t.reviewPhotoChange : t.reviewPhotoAdd}
+                      </label>
+                      {preview && <button type="button" onClick={removePhoto} className="min-h-11 cursor-pointer rounded-full border-0 bg-transparent px-2 text-sm font-semibold text-brand underline">{t.reviewPhotoRemove}</button>}
+                    </div>
+                    {errors.photo && <p role="alert" className="m-0 text-sm font-semibold text-red-700">{errors.photo}</p>}
                   </div>
                   <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
                     <label htmlFor={`${id}-website`}>Website</label>

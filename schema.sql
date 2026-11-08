@@ -91,3 +91,6 @@ CREATE TABLE IF NOT EXISTS site_settings (
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS source TEXT NOT NULL DEFAULT 'admin';
 ALTER TABLE reviews ADD COLUMN IF NOT EXISTS ip_hash TEXT;
 CREATE INDEX IF NOT EXISTS reviews_ip_idx ON reviews (ip_hash, created_at);
+
+-- Reviews can be a screenshot (e.g. from Instagram/Telegram) instead of / in addition to text
+ALTER TABLE reviews ADD COLUMN IF NOT EXISTS image_url TEXT;

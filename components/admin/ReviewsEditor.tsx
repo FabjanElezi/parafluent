@@ -5,9 +5,9 @@ import type { Review } from '@/lib/types';
 import { useA } from './AdminLang';
 import { PageTitle, UploadButton, api, btn, card, input, textarea, useConfirm } from './ui';
 
-type Draft = { name: string; text: string; photo_url: string; lang: Review['lang']; approved: boolean; sort_order: number };
-const EMPTY: Draft = { name: '', text: '', photo_url: '', lang: 'both', approved: true, sort_order: 0 };
-const toDraft = (r: Review): Draft => ({ name: r.name, text: r.text, photo_url: r.photo_url ?? '', lang: r.lang, approved: r.approved, sort_order: r.sort_order });
+type Draft = { name: string; text: string; photo_url: string; image_url: string; lang: Review['lang']; approved: boolean; sort_order: number };
+const EMPTY: Draft = { name: '', text: '', photo_url: '', image_url: '', lang: 'both', approved: true, sort_order: 0 };
+const toDraft = (r: Review): Draft => ({ name: r.name, text: r.text, photo_url: r.photo_url ?? '', image_url: r.image_url ?? '', lang: r.lang, approved: r.approved, sort_order: r.sort_order });
 
 export default function ReviewsEditor({ initial }: { initial: Review[] }) {
   const { s } = useA();
@@ -24,7 +24,7 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
   const startEdit = (r: Review) => { setDraft(toDraft(r)); setEditing(r.id); };
 
   const save = async () => {
-    if (!draft.name.trim() || !draft.text.trim()) { toast.error(`${s.rName} + ${s.rText}`); return; }
+    if (!draft.image_url && (!draft.name.trim() || !draft.text.trim())) { toast.error(s.rNeedTextOrShot); return; }
     setBusy(true);
     const res = editing === 'new'
       ? await api<{ review: Review }>('/api/admin/reviews', 'POST', draft, s.saveFail)
@@ -80,6 +80,16 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
           {draft.photo_url && <button type="button" onClick={() => setDraft({ ...draft, photo_url: '' })} className={btn.small}>{s.removePhoto}</button>}
         </div>
       </div>
+      <div className="flex flex-col gap-2 rounded-[14px] bg-page p-3">
+        <span className="font-bold">{s.rScreenshot}</span>
+        <span className="text-sm text-subtle">{s.rScreenshotHint}</span>
+        <div className="flex flex-wrap items-center gap-3">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {draft.image_url && <img src={draft.image_url} alt="" className="h-32 max-w-[180px] rounded-lg border border-card-line object-contain" />}
+          <UploadButton folder="reviews" label={draft.image_url ? s.replace : s.rAddScreenshot} className={btn.ghost} onUploaded={(url) => setDraft((d) => ({ ...d, image_url: url }))} />
+          {draft.image_url && <button type="button" onClick={() => setDraft({ ...draft, image_url: '' })} className={btn.small}>{s.removePhoto}</button>}
+        </div>
+      </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1.5 font-bold">{s.rLang}
           <select value={draft.lang} onChange={(e) => setDraft({ ...draft, lang: e.target.value as Draft['lang'] })} className={input}>
@@ -116,12 +126,18 @@ export default function ReviewsEditor({ initial }: { initial: Review[] }) {
                 <div className="mb-2 flex flex-wrap items-center gap-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {r.photo_url && <img src={r.photo_url} alt="" className="h-12 w-12 rounded-full object-cover" />}
-                  <p className="m-0 text-lg font-bold">{r.name}</p>
+                  <p className="m-0 text-lg font-bold">{r.name || (r.image_url ? s.rScreenshotOnly : '—')}</p>
                   <span className={`rounded-full px-3 py-1 text-sm font-bold ${r.approved ? 'bg-green-100 text-green-900' : 'bg-gray-200 text-gray-700'}`}>{r.approved ? s.approved : s.hidden}</span>
                   <span className="rounded-full bg-chip px-3 py-1 text-sm font-bold text-chip-ink">{r.lang === 'both' ? 'UA + EN' : r.lang.toUpperCase()}</span>
                   {r.source === 'site' && !r.approved && <span className="rounded-full bg-amber-100 px-3 py-1 text-sm font-bold text-amber-900">✉ {s.fromSite}</span>}
                 </div>
-                <p className="m-0 mb-4 whitespace-pre-line text-muted">{r.text}</p>
+                {r.text && <p className="m-0 mb-3 whitespace-pre-line text-muted">{r.text}</p>}
+                {r.image_url && (
+                  <a href={r.image_url} target="_blank" rel="noopener" className="mb-4 inline-block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.image_url} alt="" className="max-h-56 max-w-full rounded-lg border border-card-line object-contain" />
+                  </a>
+                )}
                 <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={async () => { if (await quick(r, { approved: !r.approved })) toast.success(s.saved); }} className={r.approved ? btn.ghost : btn.primary}>
                     {r.approved ? s.unapprove : s.approve}

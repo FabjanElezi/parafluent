@@ -42,7 +42,7 @@ export async function getApprovedReviews(lang: Lang): Promise<Review[]> {
   if (!hasDb()) return [];
   try {
     return await query<Review>(
-      `SELECT id, name, text, photo_url, lang, approved, sort_order, created_at FROM reviews
+      `SELECT id, name, text, photo_url, image_url, lang, approved, sort_order, created_at FROM reviews
        WHERE approved = true AND lang IN ($1, 'both') ORDER BY sort_order, created_at DESC`, [lang]);
   } catch (e) { warn('getApprovedReviews', e); return []; }
 }

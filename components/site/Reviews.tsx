@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { Content, Lang } from '@/lib/content';
 import ReviewButton from './ReviewButton';
+import ReviewShot from './ReviewShot';
 import type { Review } from '@/lib/types';
 
 export default function Reviews({ t, lang, reviews }: { t: Content; lang: Lang; reviews: Review[] }) {
@@ -15,17 +16,22 @@ export default function Reviews({ t, lang, reviews }: { t: Content; lang: Lang; 
         {reviews.map((r) => (
           <li key={r.id}>
             <figure className="m-0 flex h-full flex-col gap-4 rounded-[22px] border border-card-line bg-white p-6 shadow-card">
-              <blockquote className="m-0 whitespace-pre-line text-base leading-[1.65] text-muted">{r.text}</blockquote>
-              <figcaption className="mt-auto flex items-center gap-3 font-bold">
-                {r.photo_url ? (
-                  <Image src={r.photo_url} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
-                ) : (
-                  <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-chip font-display text-lg text-chip-ink">
-                    {r.name.trim().charAt(0).toUpperCase()}
-                  </span>
-                )}
-                {r.name}
-              </figcaption>
+              {r.image_url && (
+                <ReviewShot src={r.image_url} alt={r.name ? `${t.reviewsTitle}: ${r.name}` : t.reviewsTitle} openLabel={t.openImage} closeLabel={t.closeLabel} />
+              )}
+              {r.text && <blockquote className="m-0 whitespace-pre-line text-base leading-[1.65] text-muted">{r.text}</blockquote>}
+              {r.name && (
+                <figcaption className="mt-auto flex items-center gap-3 font-bold">
+                  {r.photo_url ? (
+                    <Image src={r.photo_url} alt="" width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
+                  ) : (
+                    <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full bg-chip font-display text-lg text-chip-ink">
+                      {r.name.trim().charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                  {r.name}
+                </figcaption>
+              )}
             </figure>
           </li>
         ))}
