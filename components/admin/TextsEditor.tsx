@@ -101,7 +101,6 @@ export default function TextsEditor({ sections, ua, en, defaults, fixed }: Props
   return (
     <>
       <PageTitle title={s.textsTitle} sub={s.textsSub} />
-      {anyChanged && <p role="status" className="sticky top-[132px] z-30 mb-4 rounded-[14px] bg-amber-100 px-4 py-3 font-bold text-amber-900">{s.unsaved}</p>}
       <div className="flex flex-col gap-4">
         {sections.map((sec, si) => {
           const secChanged = sec.keys.some((k) => changed('ua', k) || changed('en', k));
@@ -144,6 +143,7 @@ export default function TextsEditor({ sections, ua, en, defaults, fixed }: Props
           );
         })}
       </div>
+      {anyChanged && <p role="status" className="sticky bottom-4 z-30 order-last mb-4 rounded-[14px] bg-amber-100 px-4 py-3 font-bold text-amber-900 shadow-card">{s.unsaved}</p>}
     </>
   );
 }

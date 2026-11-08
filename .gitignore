@@ -20,3 +20,4 @@ AGENTS.md
 # Private instructions + old design version (not part of the site)
 CLAUDE_CODE_PROMPT.md
 design/design-preview.dc.html
+.env*

@@ -18,7 +18,7 @@ export const A = {
     deleted: 'Видалено', add: 'Додати', addItem: '+ Додати пункт', removeItem: 'Прибрати', up: 'Вгору', down: 'Вниз', edit: 'Редагувати', close: 'Закрити',
     unsaved: 'Є незбережені зміни',
     // texts
-    textsTitle: 'Тексти сайту', textsSub: 'Зліва українська, справа англійська. Після «Зберегти» зміни одразу з’являться на сайті.',
+    textsTitle: 'Тексти сайту', textsSub: 'Кожен текст має українську та англійську версію. Після «Зберегти» зміни одразу з’являться на сайті.',
     resetDefault: 'Повернути текст з дизайну', ua: 'Українська', en: 'English',
     // photos
     photosTitle: 'Фото', avatar: 'Твоє фото (логотип і кругле фото)', hero: 'Фон головного екрану', gallery: 'Галерея уроків',
@@ -60,7 +60,7 @@ export const A = {
     del: 'Delete', cancel: 'Cancel', yesDelete: 'Yes, delete', confirmDelete: 'Delete this for sure? It cannot be undone.',
     deleted: 'Deleted', add: 'Add', addItem: '+ Add item', removeItem: 'Remove', up: 'Up', down: 'Down', edit: 'Edit', close: 'Close',
     unsaved: 'You have unsaved changes',
-    textsTitle: 'Site texts', textsSub: 'Ukrainian on the left, English on the right. After “Save” the changes appear on the site straight away.',
+    textsTitle: 'Site texts', textsSub: 'Every text has a Ukrainian and an English version. After “Save” the changes appear on the site straight away.',
     resetDefault: 'Restore the design text', ua: 'Ukrainian', en: 'English',
     photosTitle: 'Photos', avatar: 'Your photo (logo and round photo)', hero: 'Hero background', gallery: 'Lesson gallery',
     replace: 'Replace photo', original: 'Restore original', uploading: 'Uploading…', uploadFail: 'Could not upload the photo.',
