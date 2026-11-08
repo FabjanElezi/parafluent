@@ -41,10 +41,10 @@ export function TelegramFab({ t }: { t: Content }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.fabLabel}
-      className="fixed bottom-4 right-4 z-50 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-brand px-[22px] text-[15px] font-bold text-white no-underline shadow-fab hover:bg-brand-dark hover:text-white sm:bottom-5 sm:right-5"
+      className="fixed bottom-4 right-4 z-50 inline-flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-brand text-[15px] font-bold text-white no-underline shadow-fab hover:bg-brand-dark hover:text-white sm:bottom-5 sm:right-5 sm:w-auto sm:px-[22px]"
     >
-      <SendIcon />
-      <span aria-hidden="true">{t.fabText}</span>
+      <SendIcon size={22} />
+      <span aria-hidden="true" className="hidden sm:inline">{t.fabText}</span>
     </a>
   );
 }

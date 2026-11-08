@@ -14,11 +14,11 @@ export default function Hero({ t, avatar, hero, bookingOn = true }: { t: Content
           <h1 className="m-0 font-display text-[clamp(36px,6vw,54px)] font-bold leading-[1.12] text-white">{t.heroTitle}</h1>
           <p className="m-0 max-w-[560px] text-[19px] leading-[1.6] text-hero-sub">{t.heroSub}</p>
           <div className="mt-2 flex flex-wrap gap-3">
-            <a href={bookingOn ? '#trial' : LINKS.telegram} {...(bookingOn ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-brand px-[26px] text-base font-bold text-white no-underline hover:bg-brand-dark hover:text-white">
+            <a href={bookingOn ? '#trial' : LINKS.telegram} {...(bookingOn ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-full bg-brand px-[26px] text-center text-base font-bold text-white no-underline hover:bg-brand-dark hover:text-white sm:w-auto">
               <SendIcon />
               {t.ctaTrial}
             </a>
-            <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] items-center rounded-full border-2 border-white px-[26px] text-base font-bold text-white no-underline hover:bg-white/10 hover:text-white">
+            <a href={LINKS.tiktok} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full border-2 border-white px-[26px] text-base font-bold text-white no-underline hover:bg-white/10 hover:text-white sm:w-auto">
               {t.ctaTiktok}
             </a>
           </div>
@@ -31,8 +31,8 @@ export default function Hero({ t, avatar, hero, bookingOn = true }: { t: Content
             width={360}
             height={360}
             priority
-            sizes="(max-width: 420px) 80vw, 360px"
-            className="aspect-square h-auto w-[360px] max-w-full rounded-full border-8 border-white object-cover shadow-avatar"
+            sizes="(max-width: 639px) 230px, 360px"
+            className="aspect-square h-auto w-[230px] max-w-full rounded-full border-[6px] border-white object-cover shadow-avatar sm:w-[360px] sm:border-8"
           />
         </div>
       </section>

@@ -34,12 +34,12 @@ export default function LessonsCarousel({ t }: { t: Content }) {
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1));
   };
 
-  const tabBase = 'min-h-11 cursor-pointer rounded-full border-2 px-5 text-[15px] font-bold';
+  const tabBase = 'min-h-11 flex-none cursor-pointer whitespace-nowrap rounded-full border-2 px-5 text-[15px] font-bold';
   const card = 'flex flex-col gap-3 rounded-[22px] border border-card-line bg-page';
 
   return (
     <section id="lessons" aria-label={t.carouselLabel} className="mx-auto flex max-w-[1120px] flex-col gap-7 px-4 py-16 sm:px-6 md:py-20">
-      <div role="tablist" aria-label={t.carouselLabel} className="flex flex-wrap gap-2.5" onKeyDown={onTabKey}>
+      <div role="tablist" aria-label={t.carouselLabel} className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" onKeyDown={onTabKey}>
         {titles.map((label, i) => (
           <button
             key={i}
@@ -65,7 +65,7 @@ export default function LessonsCarousel({ t }: { t: Content }) {
         tabIndex={0}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
-        className="flex min-h-[520px] min-w-0 flex-col gap-[22px] rounded-[28px] border border-card-line bg-white p-5 shadow-card sm:p-9"
+        className="flex min-w-0 flex-col gap-[22px] rounded-[28px] border border-card-line bg-white p-5 shadow-card sm:p-9 md:min-h-[520px]"
       >
         <h2 className="sr-only">{titles[idx]}</h2>
 
