@@ -35,6 +35,9 @@ export function Footer({ t, lang = 'ua' }: { t: Content; lang?: 'ua' | 'en' }) {
         <span>© {new Date().getFullYear()} ParaFluent · {t.footerName}</span>
         <span className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <span>{t.footerTag}</span>
+          <a href="https://fabjanelezi.dev" target="_blank" rel="noopener" className="text-footer-ink no-underline hover:text-white hover:underline">
+            {lang === 'en' ? 'Website by Fabjan Elezi' : 'Сайт створив Fabjan Elezi'}
+          </a>
           {/* Small login link for Viktoriia's admin panel */}
           <a href="/admin" rel="nofollow" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/60 px-4 text-sm font-bold text-white no-underline hover:bg-white hover:text-navy-deep">
             <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
